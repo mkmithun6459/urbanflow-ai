@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+h3
+pydantic
+requests
+folium
+pandas
+scikit-learn

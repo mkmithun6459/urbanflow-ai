@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2a1c4c6e2d6d4fd273a6e3262cd575ad {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+position:fixed;
+top:15px;
+left:60px;
+z-index:9999;
+background:#0f172a;
+color:white;
+padding:15px 20px;
+border-radius:10px;
+font-family:Arial;
+box-shadow:0 2px 10px #555;
+">
+
+<h3 style="margin:0 0 10px 0">
+ERROR 404 | H3 ENGINE
+</h3>
+
+<b>Total H3 Cells:</b> 68<br>
+<b>Resolution:</b> 8<br>
+<b>Total Cell Area:</b>
+51.077 km²<br>
+
+<b>Average Neighbours:</b>
+5.06
+
+</div>
+    
+            <div class="folium-map" id="map_2a1c4c6e2d6d4fd273a6e3262cd575ad" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2a1c4c6e2d6d4fd273a6e3262cd575ad = L.map(
+                "map_2a1c4c6e2d6d4fd273a6e3262cd575ad",
+                {
+                    center: [12.521667533123896, 76.89564614668366],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_3dd3f766ae33f621fef7527a97952c95 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3dd3f766ae33f621fef7527a97952c95.addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+            var polygon_15a92ce6dea7405272a94b0fe2284faf = L.polygon(
+                [[12.50777872721383, 76.8954429176517], [12.512749817275152, 76.8955147708884], [12.515249612151809, 76.89137820744266], [12.512778392391944, 76.88717006348453], [12.507807543278165, 76.8870983521276], [12.50530767297519, 76.89123464285511]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_eca437efe4cdcfc06b7f37d8d94c0900 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c4a1d0ff5fc839012affb20ef68b376b = $(`<div id="html_c4a1d0ff5fc839012affb20ef68b376b" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143155fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.510279<br>          <b>Longitude:</b>         76.891306<br><br>          <b>Cell Area:</b>         0.7511 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_eca437efe4cdcfc06b7f37d8d94c0900.setContent(html_c4a1d0ff5fc839012affb20ef68b376b);
+            
+        
+
+        polygon_15a92ce6dea7405272a94b0fe2284faf.bindPopup(popup_eca437efe4cdcfc06b7f37d8d94c0900)
+        ;
+
+        
+    
+    
+            polygon_15a92ce6dea7405272a94b0fe2284faf.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143155fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_63fb34b3e796554a76a290327e1d382e = L.polygon(
+                [[12.53010633708385, 76.90828560863368], [12.535077668188483, 76.90835768549306], [12.537577236649529, 76.90422030396776], [12.535105549499029, 76.90001111826982], [12.530134459202934, 76.89993918334821], [12.527634815247263, 76.90407629219284]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_d58230564513d72e4e50eaa84b63f66a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ef741f7cced7f244eb9eff14e24e5de1 = $(`<div id="html_ef741f7cced7f244eb9eff14e24e5de1" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143163fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532606<br>          <b>Longitude:</b>         76.904148<br><br>          <b>Cell Area:</b>         0.7512 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_d58230564513d72e4e50eaa84b63f66a.setContent(html_ef741f7cced7f244eb9eff14e24e5de1);
+            
+        
+
+        polygon_63fb34b3e796554a76a290327e1d382e.bindPopup(popup_d58230564513d72e4e50eaa84b63f66a)
+        ;
+
+        
+    
+    
+            polygon_63fb34b3e796554a76a290327e1d382e.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143163fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_b099a3d20569d26b1bdc4cbe704535a4 = L.polygon(
+                [[12.53768619811316, 76.87084026595258], [12.542656404559409, 76.87091170783741], [12.54515464430302, 76.86677573507426], [12.542682753395646, 76.86256859335111], [12.53771278811493, 76.86249729330184], [12.535214472574529, 76.86663299314618]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_f41bf879d4ea1d210754d292d1a9e883 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3084be12c98b648b223b141b035cc8dd = $(`<div id="html_3084be12c98b648b223b141b035cc8dd" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143133fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.540185<br>          <b>Longitude:</b>         76.866704<br><br>          <b>Cell Area:</b>         0.7507 km²<br><br>          <b>Neighbours:</b>         5     </div>     </div>`)[0];
+                popup_f41bf879d4ea1d210754d292d1a9e883.setContent(html_3084be12c98b648b223b141b035cc8dd);
+            
+        
+
+        polygon_b099a3d20569d26b1bdc4cbe704535a4.bindPopup(popup_f41bf879d4ea1d210754d292d1a9e883)
+        ;
+
+        
+    
+    
+            polygon_b099a3d20569d26b1bdc4cbe704535a4.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143133fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_8014ec4fbe28efbc52e67c1aa64ecf43 = L.polygon(
+                [[12.522775417423217, 76.87062595451381], [12.527745704470462, 76.8706973892909], [12.530244346319563, 76.86656162573257], [12.527772776815315, 76.86235470029685], [12.522802730945628, 76.86228340734091], [12.52030401340114, 76.86641889800562]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_60dfe1a8d171f2816c63c3a0b23bbbd9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1a649e2ae0ce827947ef9e7ee6220d18 = $(`<div id="html_1a649e2ae0ce827947ef9e7ee6220d18" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143117fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.525274<br>          <b>Longitude:</b>         76.866490<br><br>          <b>Cell Area:</b>         0.7507 km²<br><br>          <b>Neighbours:</b>         5     </div>     </div>`)[0];
+                popup_60dfe1a8d171f2816c63c3a0b23bbbd9.setContent(html_1a649e2ae0ce827947ef9e7ee6220d18);
+            
+        
+
+        polygon_8014ec4fbe28efbc52e67c1aa64ecf43.bindPopup(popup_60dfe1a8d171f2816c63c3a0b23bbbd9)
+        ;
+
+        
+    
+    
+            polygon_8014ec4fbe28efbc52e67c1aa64ecf43.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143117fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_168ae94bed46a731553edf2848286994 = L.polygon(
+                [[12.522720010815478, 76.88731349333362], [12.527690779975961, 76.887385211826], [12.530189922884846, 76.88324877536549], [12.527718372215398, 76.87904089321212], [12.522747844071233, 76.87896931658956], [12.520248625578697, 76.88310548025657]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_c856711e2d2196bc1447d971252ac1d1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a65eae93492505cdd0e8a4f10dd55884 = $(`<div id="html_a65eae93492505cdd0e8a4f10dd55884" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143103fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.525219<br>          <b>Longitude:</b>         76.883177<br><br>          <b>Cell Area:</b>         0.7510 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_c856711e2d2196bc1447d971252ac1d1.setContent(html_a65eae93492505cdd0e8a4f10dd55884);
+            
+        
+
+        polygon_168ae94bed46a731553edf2848286994.bindPopup(popup_c856711e2d2196bc1447d971252ac1d1)
+        ;
+
+        
+    
+    
+            polygon_168ae94bed46a731553edf2848286994.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143103fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_ad15a4109a0a885e50aebc3c4457e207 = L.polygon(
+                [[12.492835499795712, 76.90357232620622], [12.497806910028997, 76.90364431418375], [12.500307356321716, 76.89950762391987], [12.497836467648547, 76.89529921832738], [12.492865298293902, 76.89522737223948], [12.490364776732275, 76.89936378986047]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_807581fb328e2f58185229ea9e1a6cd4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_13c9d010638553ad5ee1a6d7ae8be899 = $(`<div id="html_13c9d010638553ad5ee1a6d7ae8be899" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143337fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.495336<br>          <b>Longitude:</b>         76.899436<br><br>          <b>Cell Area:</b>         0.7512 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_807581fb328e2f58185229ea9e1a6cd4.setContent(html_13c9d010638553ad5ee1a6d7ae8be899);
+            
+        
+
+        polygon_ad15a4109a0a885e50aebc3c4457e207.bindPopup(popup_807581fb328e2f58185229ea9e1a6cd4)
+        ;
+
+        
+    
+    
+            polygon_ad15a4109a0a885e50aebc3c4457e207.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143337fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_20c182329e5981b567d8b64deaff05c6 = L.polygon(
+                [[12.507720315581865, 76.91213449084275], [12.512691887296015, 76.91220662791177], [12.515192182982524, 76.90806939239971], [12.512720982267831, 76.90386029244249], [12.507749651339722, 76.90378829730179], [12.505249280338715, 76.90792526019601]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_73a514374e5ca038b4941b78d8c5edeb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7701c910437ef968917be69d20b4ef76 = $(`<div id="html_7701c910437ef968917be69d20b4ef76" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143141fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.510221<br>          <b>Longitude:</b>         76.907997<br><br>          <b>Cell Area:</b>         0.7513 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_73a514374e5ca038b4941b78d8c5edeb.setContent(html_7701c910437ef968917be69d20b4ef76);
+            
+        
+
+        polygon_20c182329e5981b567d8b64deaff05c6.bindPopup(popup_73a514374e5ca038b4941b78d8c5edeb)
+        ;
+
+        
+    
+    
+            polygon_20c182329e5981b567d8b64deaff05c6.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143141fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_02b9990033edd63bb4647fac39b6e153 = L.polygon(
+                [[12.500423028019519, 76.86613347094945], [12.505393314121491, 76.86620482416407], [12.507892433352245, 76.86206954265798], [12.505421342050598, 76.85786318082415], [12.500451297184302, 76.85779196939694], [12.497952102382479, 76.86192697802221]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_10183cf1ca48c04a130329ad1d4eb42c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b7ad1762c04696c61425a8e85f77556f = $(`<div id="html_b7ad1762c04696c61425a8e85f77556f" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143027fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502922<br>          <b>Longitude:</b>         76.861998<br><br>          <b>Cell Area:</b>         0.7507 km²<br><br>          <b>Neighbours:</b>         3     </div>     </div>`)[0];
+                popup_10183cf1ca48c04a130329ad1d4eb42c.setContent(html_b7ad1762c04696c61425a8e85f77556f);
+            
+        
+
+        polygon_02b9990033edd63bb4647fac39b6e153.bindPopup(popup_10183cf1ca48c04a130329ad1d4eb42c)
+        ;
+
+        
+    
+    
+            polygon_02b9990033edd63bb4647fac39b6e153.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143027fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_740851d4775d0d825e3ba8055aa6c012 = L.polygon(
+                [[12.530244346319563, 76.86656162573257], [12.535214472574529, 76.86663299314618], [12.53771278811493, 76.86249729330184], [12.535241053172866, 76.85829049898113], [12.530271168129715, 76.85821927338368], [12.527772776815315, 76.86235470029685]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_95d133c6a1f06636d99b2c295c543455 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ffb28eec61ccae03dbb37d3cabce9d81 = $(`<div id="html_ffb28eec61ccae03dbb37d3cabce9d81" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         88601431edfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532743<br>          <b>Longitude:</b>         76.862426<br><br>          <b>Cell Area:</b>         0.7507 km²<br><br>          <b>Neighbours:</b>         3     </div>     </div>`)[0];
+                popup_95d133c6a1f06636d99b2c295c543455.setContent(html_ffb28eec61ccae03dbb37d3cabce9d81);
+            
+        
+
+        polygon_740851d4775d0d825e3ba8055aa6c012.bindPopup(popup_95d133c6a1f06636d99b2c295c543455)
+        ;
+
+        
+    
+    
+            polygon_740851d4775d0d825e3ba8055aa6c012.bindTooltip(
+                `<div>
+                     Inspect cell: 88601431edfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_f9a60768a859bd20257d936b1a5e2ba5 = L.polygon(
+                [[12.492924116661294, 76.87853990669993], [12.497894804016566, 76.87861146908143], [12.500394499424832, 76.87447578741244], [12.49792358291282, 76.87026881616126], [12.49295313667822, 76.87019739559648], [12.490453365833448, 76.87433280447223]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_6382d8fa6dc6b1dcfcbc79dfddd40ba0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_29d6ddee57ba94911bb784506cc21dbb = $(`<div id="html_29d6ddee57ba94911bb784506cc21dbb" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014302dfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.495424<br>          <b>Longitude:</b>         76.874404<br><br>          <b>Cell Area:</b>         0.7509 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_6382d8fa6dc6b1dcfcbc79dfddd40ba0.setContent(html_29d6ddee57ba94911bb784506cc21dbb);
+            
+        
+
+        polygon_f9a60768a859bd20257d936b1a5e2ba5.bindPopup(popup_6382d8fa6dc6b1dcfcbc79dfddd40ba0)
+        ;
+
+        
+    
+    
+            polygon_f9a60768a859bd20257d936b1a5e2ba5.bindTooltip(
+                `<div>
+                     Inspect cell: 886014302dfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_fdbae41039d70a2ec8b17a9d5609d48b = L.polygon(
+                [[12.515192182982524, 76.90806939239971], [12.520163594406192, 76.90814146208712], [12.52266356429627, 76.9040042898879], [12.520192198154326, 76.89979532066279], [12.515221027551101, 76.89972339289874], [12.512720982267831, 76.90386029244249]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_835b4ab32e43fc78f6f3f9239bb96e3a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a0a91da8c6f17ebf570bc49a95671c28 = $(`<div id="html_a0a91da8c6f17ebf570bc49a95671c28" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143147fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517692<br>          <b>Longitude:</b>         76.903932<br><br>          <b>Cell Area:</b>         0.7513 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_835b4ab32e43fc78f6f3f9239bb96e3a.setContent(html_a0a91da8c6f17ebf570bc49a95671c28);
+            
+        
+
+        polygon_fdbae41039d70a2ec8b17a9d5609d48b.bindPopup(popup_835b4ab32e43fc78f6f3f9239bb96e3a)
+        ;
+
+        
+    
+    
+            polygon_fdbae41039d70a2ec8b17a9d5609d48b.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143147fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_f3ae1810f5396197ca881ad15cb1f1f6 = L.polygon(
+                [[12.515306001745648, 76.87469027960466], [12.5202764494031, 76.87476178174437], [12.522775417423217, 76.87062595451381], [12.52030401340114, 76.86641889800562], [12.515333806886913, 76.86634753769204], [12.512834763250066, 76.87048309206658]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_8b99b0dfbe3175af4a86a8e0e38a3585 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_349acd59035b74ee71b5efc6443f00c5 = $(`<div id="html_349acd59035b74ee71b5efc6443f00c5" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143111fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517805<br>          <b>Longitude:</b>         76.870555<br><br>          <b>Cell Area:</b>         0.7508 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_8b99b0dfbe3175af4a86a8e0e38a3585.setContent(html_349acd59035b74ee71b5efc6443f00c5);
+            
+        
+
+        polygon_f3ae1810f5396197ca881ad15cb1f1f6.bindPopup(popup_8b99b0dfbe3175af4a86a8e0e38a3585)
+        ;
+
+        
+    
+    
+            polygon_f3ae1810f5396197ca881ad15cb1f1f6.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143111fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_7c212e725770222870cee005f8149713 = L.polygon(
+                [[12.515133713645724, 76.92476383259564], [12.520105606467979, 76.92483618620263], [12.522606077272908, 76.92069834229707], [12.520134730535428, 76.9164884173455], [12.515163078372037, 76.91641620571043], [12.512662532285733, 76.92055377706107]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_43dc85cf254d52f4bf77faba5e9b5c5c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f5f96c4f7fc0838c7a810edcb77bbaac = $(`<div id="html_f5f96c4f7fc0838c7a810edcb77bbaac" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860140493fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517634<br>          <b>Longitude:</b>         76.920626<br><br>          <b>Cell Area:</b>         0.7515 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_43dc85cf254d52f4bf77faba5e9b5c5c.setContent(html_f5f96c4f7fc0838c7a810edcb77bbaac);
+            
+        
+
+        polygon_7c212e725770222870cee005f8149713.bindPopup(popup_43dc85cf254d52f4bf77faba5e9b5c5c)
+        ;
+
+        
+    
+    
+            polygon_7c212e725770222870cee005f8149713.bindTooltip(
+                `<div>
+                     Inspect cell: 8860140493fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_702bea2a34f0dd07f62f23770339c875 = L.polygon(
+                [[12.515221027551101, 76.89972339289874], [12.520192198154326, 76.89979532066279], [12.522691917581867, 76.89565848451136], [12.520220541853785, 76.89144999330763], [12.515249612151809, 76.89137820744266], [12.512749817275152, 76.8955147708884]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_e49a6ef157c8a1fa50bdfdba2e3b40cf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e45d216c519937d443f2096598a1c97c = $(`<div id="html_e45d216c519937d443f2096598a1c97c" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143109fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517721<br>          <b>Longitude:</b>         76.895587<br><br>          <b>Cell Area:</b>         0.7511 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_e49a6ef157c8a1fa50bdfdba2e3b40cf.setContent(html_e45d216c519937d443f2096598a1c97c);
+            
+        
+
+        polygon_702bea2a34f0dd07f62f23770339c875.bindPopup(popup_e49a6ef157c8a1fa50bdfdba2e3b40cf)
+        ;
+
+        
+    
+    
+            polygon_702bea2a34f0dd07f62f23770339c875.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143109fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_1bd5f129aeba5e1ee8e904c5bf87a0b2 = L.polygon(
+                [[12.500307356321716, 76.89950762391987], [12.505278606560154, 76.89957954452741], [12.50777872721383, 76.8954429176517], [12.50530767297519, 76.89123464285511], [12.500336663649872, 76.89116286413226], [12.497836467648547, 76.89529921832738]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_39e41ac3be29330dbcb64f03afdb5005 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e12cbd67f97d5e903b3b772f1c261fd4 = $(`<div id="html_e12cbd67f97d5e903b3b772f1c261fd4" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014315dfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502808<br>          <b>Longitude:</b>         76.895371<br><br>          <b>Cell Area:</b>         0.7512 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_39e41ac3be29330dbcb64f03afdb5005.setContent(html_e12cbd67f97d5e903b3b772f1c261fd4);
+            
+        
+
+        polygon_1bd5f129aeba5e1ee8e904c5bf87a0b2.bindPopup(popup_39e41ac3be29330dbcb64f03afdb5005)
+        ;
+
+        
+    
+    
+            polygon_1bd5f129aeba5e1ee8e904c5bf87a0b2.bindTooltip(
+                `<div>
+                     Inspect cell: 886014315dfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_08cb630e9588a85d58a2106702da2770 = L.polygon(
+                [[12.492775123801268, 76.92026467535875], [12.497747015549441, 76.92033694718842], [12.500247962414628, 76.91619958517606], [12.497777092687224, 76.91199022388248], [12.492805441656092, 76.91191809399102], [12.490304419633823, 76.91605518346095]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_09e0ae260c77f7d8cd9693b2bbd55711 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cc89af40f1a174ac56171dc90534dcf1 = $(`<div id="html_cc89af40f1a174ac56171dc90534dcf1" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143323fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.495276<br>          <b>Longitude:</b>         76.916127<br><br>          <b>Cell Area:</b>         0.7514 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_09e0ae260c77f7d8cd9693b2bbd55711.setContent(html_cc89af40f1a174ac56171dc90534dcf1);
+            
+        
+
+        polygon_08cb630e9588a85d58a2106702da2770.bindPopup(popup_09e0ae260c77f7d8cd9693b2bbd55711)
+        ;
+
+        
+    
+    
+            polygon_08cb630e9588a85d58a2106702da2770.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143323fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_328904d2b874d12221332e85b91d8393 = L.polygon(
+                [[12.54515464430302, 76.86677573507426], [12.550124689627317, 76.86684710958895], [12.55262260284599, 76.8627112005439], [12.550150546614274, 76.85850418994663], [12.545180742489737, 76.85843295726247], [12.542682753395646, 76.86256859335111]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_140540e94068fc3bc1bd693f636d7b25 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d061e0bf53d3105ce368432f65290485 = $(`<div id="html_d061e0bf53d3105ce368432f65290485" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143ad9fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547653<br>          <b>Longitude:</b>         76.862640<br><br>          <b>Cell Area:</b>         0.7507 km²<br><br>          <b>Neighbours:</b>         2     </div>     </div>`)[0];
+                popup_140540e94068fc3bc1bd693f636d7b25.setContent(html_d061e0bf53d3105ce368432f65290485);
+            
+        
+
+        polygon_328904d2b874d12221332e85b91d8393.bindPopup(popup_140540e94068fc3bc1bd693f636d7b25)
+        ;
+
+        
+    
+    
+            polygon_328904d2b874d12221332e85b91d8393.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143ad9fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_6131d270493d2c751d0c2bcd1fbaf13e = L.polygon(
+                [[12.530020408724797, 76.9333297668442], [12.534992461770097, 76.9334022696625], [12.537492781944167, 76.92926388068499], [12.535021124398147, 76.92505326142485], [12.530049311918866, 76.92498090061709], [12.527548916418016, 76.92911901706495]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_3a5f8fac27091ab9e4c244b194e92012 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_901d1f9c778a6c87381c4fd64fedb49c = $(`<div id="html_901d1f9c778a6c87381c4fd64fedb49c" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         88601404bbfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532521<br>          <b>Longitude:</b>         76.929191<br><br>          <b>Cell Area:</b>         0.7516 km²<br><br>          <b>Neighbours:</b>         3     </div>     </div>`)[0];
+                popup_3a5f8fac27091ab9e4c244b194e92012.setContent(html_901d1f9c778a6c87381c4fd64fedb49c);
+            
+        
+
+        polygon_6131d270493d2c751d0c2bcd1fbaf13e.bindPopup(popup_3a5f8fac27091ab9e4c244b194e92012)
+        ;
+
+        
+    
+    
+            polygon_6131d270493d2c751d0c2bcd1fbaf13e.bindTooltip(
+                `<div>
+                     Inspect cell: 88601404bbfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_0857889bf9e21c74392a6126bb99ff2d = L.polygon(
+                [[12.545020249556082, 76.90850184638461], [12.549991499669726, 76.908573930417], [12.552490666383854, 76.90443633954463], [12.550018658578797, 76.90022693735168], [12.54504764926162, 76.90015499527144], [12.542548406951495, 76.90429231343802]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_1348592c5da4f4de8206317a613ba4fd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4d0b1b90731e01a7226fadc93634e69 = $(`<div id="html_b4d0b1b90731e01a7226fadc93634e69" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014312dfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547520<br>          <b>Longitude:</b>         76.904364<br><br>          <b>Cell Area:</b>         0.7512 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_1348592c5da4f4de8206317a613ba4fd.setContent(html_b4d0b1b90731e01a7226fadc93634e69);
+            
+        
+
+        polygon_0857889bf9e21c74392a6126bb99ff2d.bindPopup(popup_1348592c5da4f4de8206317a613ba4fd)
+        ;
+
+        
+    
+    
+            polygon_0857889bf9e21c74392a6126bb99ff2d.bindTooltip(
+                `<div>
+                     Inspect cell: 886014312dfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_7545b2fb5db04a291746b8330f5d7c9d = L.polygon(
+                [[12.530189922884846, 76.88324877536549], [12.535160531321713, 76.88332042648446], [12.537659348040002, 76.87918405357917], [12.535187631982238, 76.8749763023921], [12.530217264596006, 76.87490479313797], [12.527718372215398, 76.87904089321212]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_2470a91990493b13d6127dd79bf33587 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0bc9cd2e4cbbbc6e45f8e83fb52643c1 = $(`<div id="html_0bc9cd2e4cbbbc6e45f8e83fb52643c1" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143139fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532689<br>          <b>Longitude:</b>         76.879112<br><br>          <b>Cell Area:</b>         0.7509 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_2470a91990493b13d6127dd79bf33587.setContent(html_0bc9cd2e4cbbbc6e45f8e83fb52643c1);
+            
+        
+
+        polygon_7545b2fb5db04a291746b8330f5d7c9d.bindPopup(popup_2470a91990493b13d6127dd79bf33587)
+        ;
+
+        
+    
+    
+            polygon_7545b2fb5db04a291746b8330f5d7c9d.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143139fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_10c3c423da9a54a1b56bb305e47ae961 = L.polygon(
+                [[12.52263495088462, 76.91235090922821], [12.527606442609766, 76.91242305347586], [12.53010633708385, 76.90828560863368], [12.527634815247263, 76.90407629219284], [12.52266356429627, 76.9040042898879], [12.520163594406192, 76.90814146208712]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_4d784c36100e7e8fa13b802a6e25a2fb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_32cdbf4b1622f1fdb7234bbd2d8d98e0 = $(`<div id="html_32cdbf4b1622f1fdb7234bbd2d8d98e0" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014316bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.525135<br>          <b>Longitude:</b>         76.908214<br><br>          <b>Cell Area:</b>         0.7513 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_4d784c36100e7e8fa13b802a6e25a2fb.setContent(html_32cdbf4b1622f1fdb7234bbd2d8d98e0);
+            
+        
+
+        polygon_10c3c423da9a54a1b56bb305e47ae961.bindPopup(popup_4d784c36100e7e8fa13b802a6e25a2fb)
+        ;
+
+        
+    
+    
+            polygon_10c3c423da9a54a1b56bb305e47ae961.bindTooltip(
+                `<div>
+                     Inspect cell: 886014316bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_d777e634d85caf058ee5b29902603ad6 = L.polygon(
+                [[12.530217264596006, 76.87490479313797], [12.535187631982238, 76.8749763023921], [12.53768619811316, 76.87084026595258], [12.535214472574529, 76.86663299314618], [12.530244346319563, 76.86656162573257], [12.527745704470462, 76.8706973892909]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_ca791f8ecef563419b44f03764e097f8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_746bd51967000ea68b30cd05ef80526a = $(`<div id="html_746bd51967000ea68b30cd05ef80526a" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014313bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532716<br>          <b>Longitude:</b>         76.870769<br><br>          <b>Cell Area:</b>         0.7508 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_ca791f8ecef563419b44f03764e097f8.setContent(html_746bd51967000ea68b30cd05ef80526a);
+            
+        
+
+        polygon_d777e634d85caf058ee5b29902603ad6.bindPopup(popup_ca791f8ecef563419b44f03764e097f8)
+        ;
+
+        
+    
+    
+            polygon_d777e634d85caf058ee5b29902603ad6.bindTooltip(
+                `<div>
+                     Inspect cell: 886014313bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_35e1cd87bdeb5709d25e90506f0829ea = L.polygon(
+                [[12.49295313667822, 76.87019739559648], [12.49792358291282, 76.87026881616126], [12.500423028019519, 76.86613347094945], [12.497952102382479, 76.86192697802221], [12.492981897349162, 76.86185569924986], [12.490482376750114, 76.86599077161837]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_530777acf70a2c1ae3039d11ba2b12eb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_682a66d62803dc5dfe7348837e1afd5d = $(`<div id="html_682a66d62803dc5dfe7348837e1afd5d" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143021fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.495453<br>          <b>Longitude:</b>         76.866062<br><br>          <b>Cell Area:</b>         0.7508 km²<br><br>          <b>Neighbours:</b>         3     </div>     </div>`)[0];
+                popup_530777acf70a2c1ae3039d11ba2b12eb.setContent(html_682a66d62803dc5dfe7348837e1afd5d);
+            
+        
+
+        polygon_35e1cd87bdeb5709d25e90506f0829ea.bindPopup(popup_530777acf70a2c1ae3039d11ba2b12eb)
+        ;
+
+        
+    
+    
+            polygon_35e1cd87bdeb5709d25e90506f0829ea.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143021fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_af3236a879347cf7d328820ffd15c3b9 = L.polygon(
+                [[12.515249612151809, 76.89137820744266], [12.520220541853785, 76.89144999330763], [12.522720010815478, 76.88731349333362], [12.520248625578697, 76.88310548025657], [12.515277936858633, 76.88303383626639], [12.512778392391944, 76.88717006348453]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_092c252ea88c24d12ddbae31ed5cceb1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_57a86a0ac76ab0570d6cdca5d11a3c1e = $(`<div id="html_57a86a0ac76ab0570d6cdca5d11a3c1e" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014310bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517749<br>          <b>Longitude:</b>         76.887242<br><br>          <b>Cell Area:</b>         0.7510 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_092c252ea88c24d12ddbae31ed5cceb1.setContent(html_57a86a0ac76ab0570d6cdca5d11a3c1e);
+            
+        
+
+        polygon_af3236a879347cf7d328820ffd15c3b9.bindPopup(popup_092c252ea88c24d12ddbae31ed5cceb1)
+        ;
+
+        
+    
+    
+            polygon_af3236a879347cf7d328820ffd15c3b9.bindTooltip(
+                `<div>
+                     Inspect cell: 886014310bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_3c6e243e5611328bf9b02304735ccb08 = L.polygon(
+                [[12.500247962414628, 76.91619958517606], [12.505219694236969, 76.91627178962584], [12.507720315581865, 76.91213449084275], [12.505249280338715, 76.90792526019601], [12.500277789267946, 76.9078531976795], [12.497777092687224, 76.91199022388248]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_168594511d215b42debd2b69f80f2405 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_91ca9299493b9c31c09c0f19d4824d8e = $(`<div id="html_91ca9299493b9c31c09c0f19d4824d8e" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143149fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502749<br>          <b>Longitude:</b>         76.912062<br><br>          <b>Cell Area:</b>         0.7514 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_168594511d215b42debd2b69f80f2405.setContent(html_91ca9299493b9c31c09c0f19d4824d8e);
+            
+        
+
+        polygon_3c6e243e5611328bf9b02304735ccb08.bindPopup(popup_168594511d215b42debd2b69f80f2405)
+        ;
+
+        
+    
+    
+            polygon_3c6e243e5611328bf9b02304735ccb08.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143149fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_0d0e7acbbf6e36841f5022ba378cc5ef = L.polygon(
+                [[12.522606077272908, 76.92069834229707], [12.527577809691367, 76.92077062851172], [12.530077954680523, 76.91663284780175], [12.527606442609766, 76.91242305347586], [12.52263495088462, 76.91235090922821], [12.520134730535428, 76.9164884173455]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_87969848e9f4df9e48ba95870bc0e885 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d16bf6c6d85264e50f86a69b9532ec34 = $(`<div id="html_d16bf6c6d85264e50f86a69b9532ec34" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143169fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.525106<br>          <b>Longitude:</b>         76.916561<br><br>          <b>Cell Area:</b>         0.7514 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_87969848e9f4df9e48ba95870bc0e885.setContent(html_d16bf6c6d85264e50f86a69b9532ec34);
+            
+        
+
+        polygon_0d0e7acbbf6e36841f5022ba378cc5ef.bindPopup(popup_87969848e9f4df9e48ba95870bc0e885)
+        ;
+
+        
+    
+    
+            polygon_0d0e7acbbf6e36841f5022ba378cc5ef.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143169fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_91a437d35fb5a482b5b133fe82eb4d2e = L.polygon(
+                [[12.507836099606674, 76.8787546009642], [12.512806707692244, 76.8788261704657], [12.515306001745648, 76.87469027960466], [12.512834763250066, 76.87048309206658], [12.507864396273368, 76.87041166439619], [12.5053650266819, 76.87454728243881]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_dde702888a577f9d0ecc2fa863527d80 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d19792b6dc8d00c1f00568761526c479 = $(`<div id="html_d19792b6dc8d00c1f00568761526c479" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143119fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.510336<br>          <b>Longitude:</b>         76.874619<br><br>          <b>Cell Area:</b>         0.7509 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_dde702888a577f9d0ecc2fa863527d80.setContent(html_d19792b6dc8d00c1f00568761526c479);
+            
+        
+
+        polygon_91a437d35fb5a482b5b133fe82eb4d2e.bindPopup(popup_dde702888a577f9d0ecc2fa863527d80)
+        ;
+
+        
+    
+    
+            polygon_91a437d35fb5a482b5b133fe82eb4d2e.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143119fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_db72d7af29678b34049d09f92b08942d = L.polygon(
+                [[12.50766086411929, 76.92882931865653], [12.512632917163057, 76.92890173965499], [12.515133713645724, 76.92476383259564], [12.512662532285733, 76.92055377706107], [12.507690719866341, 76.92048149803945], [12.505189848181034, 76.92461913258163]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_8fca51c01660096003507724d91b4499 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6a7192c3b28840c300d780efe7f25a10 = $(`<div id="html_6a7192c3b28840c300d780efe7f25a10" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014049bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.510162<br>          <b>Longitude:</b>         76.924691<br><br>          <b>Cell Area:</b>         0.7515 km²<br><br>          <b>Neighbours:</b>         5     </div>     </div>`)[0];
+                popup_8fca51c01660096003507724d91b4499.setContent(html_6a7192c3b28840c300d780efe7f25a10);
+            
+        
+
+        polygon_db72d7af29678b34049d09f92b08942d.bindPopup(popup_8fca51c01660096003507724d91b4499)
+        ;
+
+        
+    
+    
+            polygon_db72d7af29678b34049d09f92b08942d.bindTooltip(
+                `<div>
+                     Inspect cell: 886014049bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_ff7d912eab38ffef93af5178bf50e8d5 = L.polygon(
+                [[12.507807543278165, 76.8870983521276], [12.512778392391944, 76.88717006348453], [12.515277936858633, 76.88303383626639], [12.512806707692244, 76.8788261704657], [12.507836099606674, 76.8787546009642], [12.505336479657796, 76.882890555414]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_ba687b1993443476df146f151c687bd0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f3e3a3d9f08222e8ada9ca8b14af8fd8 = $(`<div id="html_f3e3a3d9f08222e8ada9ca8b14af8fd8" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143157fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.510307<br>          <b>Longitude:</b>         76.882962<br><br>          <b>Cell Area:</b>         0.7510 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_ba687b1993443476df146f151c687bd0.setContent(html_f3e3a3d9f08222e8ada9ca8b14af8fd8);
+            
+        
+
+        polygon_ff7d912eab38ffef93af5178bf50e8d5.bindPopup(popup_ba687b1993443476df146f151c687bd0)
+        ;
+
+        
+    
+    
+            polygon_ff7d912eab38ffef93af5178bf50e8d5.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143157fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_2bbbaf839446058f01b379b4000b681a = L.polygon(
+                [[12.537604867382422, 76.89587407282157], [12.542575796841495, 76.89594594035897], [12.54507478851479, 76.8918089583489], [12.542602926356645, 76.88760038157596], [12.537632237821168, 76.88752865594707], [12.535133170518714, 76.89166536518862]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_064e5dd0085f0336ef900aea30d8221f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9d9621fc1067a8df8829d6b91b2a9250 = $(`<div id="html_9d9621fc1067a8df8829d6b91b2a9250" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014312bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.540104<br>          <b>Longitude:</b>         76.891737<br><br>          <b>Cell Area:</b>         0.7511 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_064e5dd0085f0336ef900aea30d8221f.setContent(html_9d9621fc1067a8df8829d6b91b2a9250);
+            
+        
+
+        polygon_2bbbaf839446058f01b379b4000b681a.bindPopup(popup_064e5dd0085f0336ef900aea30d8221f)
+        ;
+
+        
+    
+    
+            polygon_2bbbaf839446058f01b379b4000b681a.bindTooltip(
+                `<div>
+                     Inspect cell: 886014312bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_476c2931a7a1df8650822ec1d9afe50f = L.polygon(
+                [[12.537521194004562, 76.92091520813484], [12.542492845749953, 76.92098750154358], [12.544992589323943, 76.91684951145321], [12.542520756612381, 76.91263950057798], [12.537549345548292, 76.91256734915063], [12.5350495265129, 76.91670506662318]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_11a8cb82269e5a9afd9ae27a578745bb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d69716759158aa7e077b3c25579ad380 = $(`<div id="html_d69716759158aa7e077b3c25579ad380" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143165fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.540021<br>          <b>Longitude:</b>         76.916777<br><br>          <b>Cell Area:</b>         0.7514 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_11a8cb82269e5a9afd9ae27a578745bb.setContent(html_d69716759158aa7e077b3c25579ad380);
+            
+        
+
+        polygon_476c2931a7a1df8650822ec1d9afe50f.bindPopup(popup_11a8cb82269e5a9afd9ae27a578745bb)
+        ;
+
+        
+    
+    
+            polygon_476c2931a7a1df8650822ec1d9afe50f.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143165fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_1843433fe50ab20aa6bbd1518fb0e9bf = L.polygon(
+                [[12.545101667389865, 76.88346373585202], [12.550072194871932, 76.88353539410083], [12.55257060949824, 76.87939881193623], [12.550098572404671, 76.87519084438516], [12.545128285961164, 76.87511932801559], [12.54262979557118, 76.87925563732387]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_6b0dd23dcf40e80f6ec450e88196ebdd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5c08eaa1caabbead17697b2757ae5646 = $(`<div id="html_5c08eaa1caabbead17697b2757ae5646" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143135fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547600<br>          <b>Longitude:</b>         76.879327<br><br>          <b>Cell Area:</b>         0.7509 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_6b0dd23dcf40e80f6ec450e88196ebdd.setContent(html_5c08eaa1caabbead17697b2757ae5646);
+            
+        
+
+        polygon_1843433fe50ab20aa6bbd1518fb0e9bf.bindPopup(popup_6b0dd23dcf40e80f6ec450e88196ebdd)
+        ;
+
+        
+    
+    
+            polygon_1843433fe50ab20aa6bbd1518fb0e9bf.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143135fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_8f3d129a1271ed78c343df65eb070cc1 = L.polygon(
+                [[12.544936486982984, 76.93354728251511], [12.549908459001173, 76.93361979254966], [12.55240837777395, 76.92948119413742], [12.549936399955156, 76.92527035825147], [12.544964668490973, 76.9251979902419], [12.54246467429003, 76.92933631609934]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_138618048fce2f693d7f79ab9937f70d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4ee8e006ab23908b3309532e695dc4bc = $(`<div id="html_4ee8e006ab23908b3309532e695dc4bc" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         88601404b7fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547437<br>          <b>Longitude:</b>         76.929409<br><br>          <b>Cell Area:</b>         0.7515 km²<br><br>          <b>Neighbours:</b>         2     </div>     </div>`)[0];
+                popup_138618048fce2f693d7f79ab9937f70d.setContent(html_4ee8e006ab23908b3309532e695dc4bc);
+            
+        
+
+        polygon_8f3d129a1271ed78c343df65eb070cc1.bindPopup(popup_138618048fce2f693d7f79ab9937f70d)
+        ;
+
+        
+    
+    
+            polygon_8f3d129a1271ed78c343df65eb070cc1.bindTooltip(
+                `<div>
+                     Inspect cell: 88601404b7fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_c9d9bf761125437a1bfe00ec8301d46f = L.polygon(
+                [[12.49274454615747, 76.9286120700741], [12.497716678541805, 76.9286844838662], [12.500217875687971, 76.92454678617432], [12.497747015549441, 76.92033694718842], [12.492775123801268, 76.92026467535875], [12.490273851553946, 76.92440210055857]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_a2ed2f64e08836585cd94432852a752a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_791750d0da147c4a31de51b1acee0229 = $(`<div id="html_791750d0da147c4a31de51b1acee0229" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143321fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.495246<br>          <b>Longitude:</b>         76.924474<br><br>          <b>Cell Area:</b>         0.7516 km²<br><br>          <b>Neighbours:</b>         3     </div>     </div>`)[0];
+                popup_a2ed2f64e08836585cd94432852a752a.setContent(html_791750d0da147c4a31de51b1acee0229);
+            
+        
+
+        polygon_c9d9bf761125437a1bfe00ec8301d46f.bindPopup(popup_a2ed2f64e08836585cd94432852a752a)
+        ;
+
+        
+    
+    
+            polygon_c9d9bf761125437a1bfe00ec8301d46f.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143321fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_1712b3c8ea96123d52639fc7caacbe00 = L.polygon(
+                [[12.530134459202934, 76.89993918334821], [12.535105549499029, 76.90001111826982], [12.537604867382422, 76.89587407282157], [12.535133170518714, 76.89166536518862], [12.530162321111872, 76.8915935721805], [12.527662927677955, 76.89573034489787]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_3089aad8edb8a20a90ebb9a29fbeecd8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fa58cdf2f92ebebc50abe7679fa09e28 = $(`<div id="html_fa58cdf2f92ebebc50abe7679fa09e28" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143105fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532634<br>          <b>Longitude:</b>         76.895802<br><br>          <b>Cell Area:</b>         0.7511 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_3089aad8edb8a20a90ebb9a29fbeecd8.setContent(html_fa58cdf2f92ebebc50abe7679fa09e28);
+            
+        
+
+        polygon_1712b3c8ea96123d52639fc7caacbe00.bindPopup(popup_3089aad8edb8a20a90ebb9a29fbeecd8)
+        ;
+
+        
+    
+    
+            polygon_1712b3c8ea96123d52639fc7caacbe00.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143105fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_8b93237a0fcc393c6ab4af625c218912 = L.polygon(
+                [[12.492894837224481, 76.88688323232581], [12.497865765619787, 76.88695493654835], [12.500365711326253, 76.88281891855155], [12.497894804016566, 76.87861146908143], [12.492924116661294, 76.87853990669993], [12.490424095574173, 76.88267565195355]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_223b548004348fdf584230bc3de15ad1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_78acce2ca5545a51bdd2e96d70d54d37 = $(`<div id="html_78acce2ca5545a51bdd2e96d70d54d37" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014315bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.495395<br>          <b>Longitude:</b>         76.882747<br><br>          <b>Cell Area:</b>         0.7510 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_223b548004348fdf584230bc3de15ad1.setContent(html_78acce2ca5545a51bdd2e96d70d54d37);
+            
+        
+
+        polygon_8b93237a0fcc393c6ab4af625c218912.bindPopup(popup_223b548004348fdf584230bc3de15ad1)
+        ;
+
+        
+    
+    
+            polygon_8b93237a0fcc393c6ab4af625c218912.bindTooltip(
+                `<div>
+                     Inspect cell: 886014315bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_4d1a22c92ae06acef18622bda615f367 = L.polygon(
+                [[12.507749651339722, 76.90378829730179], [12.512720982267831, 76.90386029244249], [12.515221027551101, 76.89972339289874], [12.512749817275152, 76.8955147708884], [12.50777872721383, 76.8954429176517], [12.505278606560154, 76.89957954452741]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_253c9245440bd54c6d3d486ce8f43674 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_366760dc0041e186081ad3ebfd1d1134 = $(`<div id="html_366760dc0041e186081ad3ebfd1d1134" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143143fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.510250<br>          <b>Longitude:</b>         76.899651<br><br>          <b>Cell Area:</b>         0.7512 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_253c9245440bd54c6d3d486ce8f43674.setContent(html_366760dc0041e186081ad3ebfd1d1134);
+            
+        
+
+        polygon_4d1a22c92ae06acef18622bda615f367.bindPopup(popup_253c9245440bd54c6d3d486ce8f43674)
+        ;
+
+        
+    
+    
+            polygon_4d1a22c92ae06acef18622bda615f367.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143143fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_1f2ecf9828fd861784693e748e661a7b = L.polygon(
+                [[12.515333806886913, 76.86634753769204], [12.52030401340114, 76.86641889800562], [12.522802730945628, 76.86228340734091], [12.520331317646967, 76.8580768292747], [12.51536135235654, 76.8580056107629], [12.51286255913949, 76.86214082852159]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_fb9fb3fe895eaa00fb328ffd1f39bfde = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_121901094bbfd7e4daf81dd365b40fca = $(`<div id="html_121901094bbfd7e4daf81dd365b40fca" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143113fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517833<br>          <b>Longitude:</b>         76.862212<br><br>          <b>Cell Area:</b>         0.7507 km²<br><br>          <b>Neighbours:</b>         3     </div>     </div>`)[0];
+                popup_fb9fb3fe895eaa00fb328ffd1f39bfde.setContent(html_121901094bbfd7e4daf81dd365b40fca);
+            
+        
+
+        polygon_1f2ecf9828fd861784693e748e661a7b.bindPopup(popup_fb9fb3fe895eaa00fb328ffd1f39bfde)
+        ;
+
+        
+    
+    
+            polygon_1f2ecf9828fd861784693e748e661a7b.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143113fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_bee699a8b38ffb36415b8e2b4e40ac96 = L.polygon(
+                [[12.500336663649872, 76.89116286413226], [12.50530767297519, 76.89123464285511], [12.507807543278165, 76.8870983521276], [12.505336479657796, 76.882890555414], [12.500365711326253, 76.88281891855155], [12.497865765619787, 76.88695493654835]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_fd1e7ff6ef1d4202ee8fe26f2c4c68dd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9f1033f8fb908d90183b75e6ad3ba6df = $(`<div id="html_9f1033f8fb908d90183b75e6ad3ba6df" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143151fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502837<br>          <b>Longitude:</b>         76.887027<br><br>          <b>Cell Area:</b>         0.7511 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_fd1e7ff6ef1d4202ee8fe26f2c4c68dd.setContent(html_9f1033f8fb908d90183b75e6ad3ba6df);
+            
+        
+
+        polygon_bee699a8b38ffb36415b8e2b4e40ac96.bindPopup(popup_fd1e7ff6ef1d4202ee8fe26f2c4c68dd)
+        ;
+
+        
+    
+    
+            polygon_bee699a8b38ffb36415b8e2b4e40ac96.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143151fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_a24633e98f7bf2270c18e4c3a5e35dea = L.polygon(
+                [[12.515277936858633, 76.88303383626639], [12.520248625578697, 76.88310548025657], [12.522747844071233, 76.87896931658956], [12.5202764494031, 76.87476178174437], [12.515306001745648, 76.87469027960466], [12.512806707692244, 76.8788261704657]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_3d22a0a9b39b514ee3966e86c209b403 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8d83dd3b572e59e81fabfc90c816e0e1 = $(`<div id="html_8d83dd3b572e59e81fabfc90c816e0e1" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014311dfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517777<br>          <b>Longitude:</b>         76.878898<br><br>          <b>Cell Area:</b>         0.7509 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_3d22a0a9b39b514ee3966e86c209b403.setContent(html_8d83dd3b572e59e81fabfc90c816e0e1);
+            
+        
+
+        polygon_a24633e98f7bf2270c18e4c3a5e35dea.bindPopup(popup_3d22a0a9b39b514ee3966e86c209b403)
+        ;
+
+        
+    
+    
+            polygon_a24633e98f7bf2270c18e4c3a5e35dea.bindTooltip(
+                `<div>
+                     Inspect cell: 886014311dfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_6d2178376f276ce558c9a8ead9ae75d7 = L.polygon(
+                [[12.54504764926162, 76.90015499527144], [12.550018658578797, 76.90022693735168], [12.552517574600172, 76.89608968258557], [12.55004555695476, 76.89188075850129], [12.54507478851479, 76.8918089583489], [12.542575796841495, 76.89594594035897]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_98ef4ed69fd0b2b9db29c372a1e1f9a1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5a67bb85d41d7d6127582e3fe4dabba1 = $(`<div id="html_5a67bb85d41d7d6127582e3fe4dabba1" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143121fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547547<br>          <b>Longitude:</b>         76.896018<br><br>          <b>Cell Area:</b>         0.7511 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_98ef4ed69fd0b2b9db29c372a1e1f9a1.setContent(html_5a67bb85d41d7d6127582e3fe4dabba1);
+            
+        
+
+        polygon_6d2178376f276ce558c9a8ead9ae75d7.bindPopup(popup_98ef4ed69fd0b2b9db29c372a1e1f9a1)
+        ;
+
+        
+    
+    
+            polygon_6d2178376f276ce558c9a8ead9ae75d7.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143121fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_1894428ada24c7373c5f3ca7a69a0f03 = L.polygon(
+                [[12.544992589323943, 76.91684951145321], [12.549964080153272, 76.91692173746208], [12.552463497556907, 76.91278381061319], [12.549991499669726, 76.908573930417], [12.545020249556082, 76.90850184638461], [12.542520756612381, 76.91263950057798]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_5fc17a2f18c34bc99b0829ae08dae3e7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d6cfda4825eda9126ff10929cef2b8fd = $(`<div id="html_d6cfda4825eda9126ff10929cef2b8fd" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143a5bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547492<br>          <b>Longitude:</b>         76.912712<br><br>          <b>Cell Area:</b>         0.7513 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_5fc17a2f18c34bc99b0829ae08dae3e7.setContent(html_d6cfda4825eda9126ff10929cef2b8fd);
+            
+        
+
+        polygon_1894428ada24c7373c5f3ca7a69a0f03.bindPopup(popup_5fc17a2f18c34bc99b0829ae08dae3e7)
+        ;
+
+        
+    
+    
+            polygon_1894428ada24c7373c5f3ca7a69a0f03.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143a5bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_27f477229e890b0bf6108890156773e2 = L.polygon(
+                [[12.50018752901417, 76.9328948004388], [12.50515974209706, 76.93296728882788], [12.50766086411929, 76.92882931865653], [12.505189848181034, 76.92461913258163], [12.500217875687971, 76.92454678617432], [12.497716678541805, 76.9286844838662]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_08208edc68af870694ac96ed23b2ae4e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_62dbed1b10882eaa9a55db0fd62fcf66 = $(`<div id="html_62dbed1b10882eaa9a55db0fd62fcf66" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143325fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502689<br>          <b>Longitude:</b>         76.928757<br><br>          <b>Cell Area:</b>         0.7516 km²<br><br>          <b>Neighbours:</b>         3     </div>     </div>`)[0];
+                popup_08208edc68af870694ac96ed23b2ae4e.setContent(html_62dbed1b10882eaa9a55db0fd62fcf66);
+            
+        
+
+        polygon_27f477229e890b0bf6108890156773e2.bindPopup(popup_08208edc68af870694ac96ed23b2ae4e)
+        ;
+
+        
+    
+    
+            polygon_27f477229e890b0bf6108890156773e2.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143325fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_a057f0f602da874ac9180c3e05af4545 = L.polygon(
+                [[12.530049311918866, 76.92498090061709], [12.535021124398147, 76.92505326142485], [12.537521194004562, 76.92091520813484], [12.5350495265129, 76.91670506662318], [12.530077954680523, 76.91663284780175], [12.527577809691367, 76.92077062851172]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_f98212dc6d6a117109374dc86d6d44d3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_44b5622cd49864512a8524e6e5f9464a = $(`<div id="html_44b5622cd49864512a8524e6e5f9464a" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014316dfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532550<br>          <b>Longitude:</b>         76.920843<br><br>          <b>Cell Area:</b>         0.7515 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_f98212dc6d6a117109374dc86d6d44d3.setContent(html_44b5622cd49864512a8524e6e5f9464a);
+            
+        
+
+        polygon_a057f0f602da874ac9180c3e05af4545.bindPopup(popup_f98212dc6d6a117109374dc86d6d44d3)
+        ;
+
+        
+    
+    
+            polygon_a057f0f602da874ac9180c3e05af4545.bindTooltip(
+                `<div>
+                     Inspect cell: 886014316dfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_0505694dc5323cbcc3767b5b709c9050 = L.polygon(
+                [[12.537632237821168, 76.88752865594707], [12.542602926356645, 76.88760038157596], [12.545101667389865, 76.88346373585202], [12.54262979557118, 76.87925563732387], [12.537659348040002, 76.87918405357917], [12.535160531321713, 76.88332042648446]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_d1c1ce07a4bf1029a9746fbf03077632 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_242bd3718d3345701ecd5558bda57b34 = $(`<div id="html_242bd3718d3345701ecd5558bda57b34" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014313dfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.540131<br>          <b>Longitude:</b>         76.883392<br><br>          <b>Cell Area:</b>         0.7510 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_d1c1ce07a4bf1029a9746fbf03077632.setContent(html_242bd3718d3345701ecd5558bda57b34);
+            
+        
+
+        polygon_0505694dc5323cbcc3767b5b709c9050.bindPopup(popup_d1c1ce07a4bf1029a9746fbf03077632)
+        ;
+
+        
+    
+    
+            polygon_0505694dc5323cbcc3767b5b709c9050.bindTooltip(
+                `<div>
+                     Inspect cell: 886014313dfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_c5a8f8c3930b8430fa9995a60bf8ec7d = L.polygon(
+                [[12.507690719866341, 76.92048149803945], [12.512662532285733, 76.92055377706107], [12.515163078372037, 76.91641620571043], [12.512691887296015, 76.91220662791177], [12.507720315581865, 76.91213449084275], [12.505219694236969, 76.91627178962584]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_1b60e77ea113ef0ce1aa1af32ace04db = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c13707e5d62a5a89484a6ab5a0e19fa6 = $(`<div id="html_c13707e5d62a5a89484a6ab5a0e19fa6" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014314dfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.510191<br>          <b>Longitude:</b>         76.916344<br><br>          <b>Cell Area:</b>         0.7514 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_1b60e77ea113ef0ce1aa1af32ace04db.setContent(html_c13707e5d62a5a89484a6ab5a0e19fa6);
+            
+        
+
+        polygon_c5a8f8c3930b8430fa9995a60bf8ec7d.bindPopup(popup_1b60e77ea113ef0ce1aa1af32ace04db)
+        ;
+
+        
+    
+    
+            polygon_c5a8f8c3930b8430fa9995a60bf8ec7d.bindTooltip(
+                `<div>
+                     Inspect cell: 886014314dfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_6c3b3a2aa5cc27012ff6dfdc53bdc9f1 = L.polygon(
+                [[12.52266356429627, 76.9040042898879], [12.527634815247263, 76.90407629219284], [12.530134459202934, 76.89993918334821], [12.527662927677955, 76.89573034489787], [12.522691917581867, 76.89565848451136], [12.520192198154326, 76.89979532066279]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_13b2b5ecfeb654649c536e199a0bd096 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bfabbec79f2f84fde70d4cf9900d3337 = $(`<div id="html_bfabbec79f2f84fde70d4cf9900d3337" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014310dfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.525163<br>          <b>Longitude:</b>         76.899867<br><br>          <b>Cell Area:</b>         0.7512 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_13b2b5ecfeb654649c536e199a0bd096.setContent(html_bfabbec79f2f84fde70d4cf9900d3337);
+            
+        
+
+        polygon_6c3b3a2aa5cc27012ff6dfdc53bdc9f1.bindPopup(popup_13b2b5ecfeb654649c536e199a0bd096)
+        ;
+
+        
+    
+    
+            polygon_6c3b3a2aa5cc27012ff6dfdc53bdc9f1.bindTooltip(
+                `<div>
+                     Inspect cell: 886014310dfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_f66c81d32c1d7ba42aa942b1ee641a6d = L.polygon(
+                [[12.515104088729593, 76.93311227281983], [12.520076222129836, 76.93318476842298], [12.522576943387099, 76.92904658885908], [12.520105606467979, 76.92483618620263], [12.515133713645724, 76.92476383259564], [12.512632917163057, 76.92890173965499]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_6047215618d362901c56c61380aaf2df = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_87ed9b522d63a279dd8a159a2c4b4494 = $(`<div id="html_87ed9b522d63a279dd8a159a2c4b4494" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860140491fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517605<br>          <b>Longitude:</b>         76.928974<br><br>          <b>Cell Area:</b>         0.7516 km²<br><br>          <b>Neighbours:</b>         3     </div>     </div>`)[0];
+                popup_6047215618d362901c56c61380aaf2df.setContent(html_87ed9b522d63a279dd8a159a2c4b4494);
+            
+        
+
+        polygon_f66c81d32c1d7ba42aa942b1ee641a6d.bindPopup(popup_6047215618d362901c56c61380aaf2df)
+        ;
+
+        
+    
+    
+            polygon_f66c81d32c1d7ba42aa942b1ee641a6d.bindTooltip(
+                `<div>
+                     Inspect cell: 8860140491fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_73daa3a7a403fb1500c723fbc90dc2e1 = L.polygon(
+                [[12.500277789267946, 76.9078531976795], [12.505249280338715, 76.90792526019601], [12.507749651339722, 76.90378829730179], [12.505278606560154, 76.89957954452741], [12.500307356321716, 76.89950762391987], [12.497806910028997, 76.90364431418375]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_638ead93f75300343bd47869f5196dad = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_543c5258bb7f512d97c2dfa190bf7376 = $(`<div id="html_543c5258bb7f512d97c2dfa190bf7376" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014314bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502778<br>          <b>Longitude:</b>         76.903716<br><br>          <b>Cell Area:</b>         0.7513 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_638ead93f75300343bd47869f5196dad.setContent(html_543c5258bb7f512d97c2dfa190bf7376);
+            
+        
+
+        polygon_73daa3a7a403fb1500c723fbc90dc2e1.bindPopup(popup_638ead93f75300343bd47869f5196dad)
+        ;
+
+        
+    
+    
+            polygon_73daa3a7a403fb1500c723fbc90dc2e1.bindTooltip(
+                `<div>
+                     Inspect cell: 886014314bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_70d2aec730922530817ae7e7539ee307 = L.polygon(
+                [[12.544964668490973, 76.9251979902419], [12.549936399955156, 76.92527035825147], [12.552436068045031, 76.92113209555596], [12.549964080153272, 76.91692173746208], [12.544992589323943, 76.91684951145321], [12.542492845749953, 76.92098750154358]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_ec674a1c25a0e55465fd4fdd66f42b65 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_61281277a9d93417032e71c7a5b69e94 = $(`<div id="html_61281277a9d93417032e71c7a5b69e94" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143a59fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547464<br>          <b>Longitude:</b>         76.921060<br><br>          <b>Cell Area:</b>         0.7514 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_ec674a1c25a0e55465fd4fdd66f42b65.setContent(html_61281277a9d93417032e71c7a5b69e94);
+            
+        
+
+        polygon_70d2aec730922530817ae7e7539ee307.bindPopup(popup_ec674a1c25a0e55465fd4fdd66f42b65)
+        ;
+
+        
+    
+    
+            polygon_70d2aec730922530817ae7e7539ee307.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143a59fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_7d6e35455e79e14c0607a4e8909d4d9d = L.polygon(
+                [[12.507864396273368, 76.87041166439619], [12.512834763250066, 76.87048309206658], [12.515333806886913, 76.86634753769204], [12.51286255913949, 76.86214082852159], [12.507892433352245, 76.86206954265798], [12.505393314121491, 76.86620482416407]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_6381589ca7285af767ba97a286cf9565 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8839ec2b192543316058e0f6420002bc = $(`<div id="html_8839ec2b192543316058e0f6420002bc" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         886014311bfffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.510364<br>          <b>Longitude:</b>         76.866276<br><br>          <b>Cell Area:</b>         0.7508 km²<br><br>          <b>Neighbours:</b>         5     </div>     </div>`)[0];
+                popup_6381589ca7285af767ba97a286cf9565.setContent(html_8839ec2b192543316058e0f6420002bc);
+            
+        
+
+        polygon_7d6e35455e79e14c0607a4e8909d4d9d.bindPopup(popup_6381589ca7285af767ba97a286cf9565)
+        ;
+
+        
+    
+    
+            polygon_7d6e35455e79e14c0607a4e8909d4d9d.bindTooltip(
+                `<div>
+                     Inspect cell: 886014311bfffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_949873657d0c98ae22275bf7879f83f7 = L.polygon(
+                [[12.492865298293902, 76.89522737223948], [12.497836467648547, 76.89529921832738], [12.500336663649872, 76.89116286413226], [12.497865765619787, 76.88695493654835], [12.492894837224481, 76.88688323232581], [12.490394565898377, 76.89101931382785]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_2bc08599edf36573eef8d0d1e20f1f45 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1f6f57fada94081b6a87b598f39a8940 = $(`<div id="html_1f6f57fada94081b6a87b598f39a8940" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143159fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.495366<br>          <b>Longitude:</b>         76.891091<br><br>          <b>Cell Area:</b>         0.7511 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_2bc08599edf36573eef8d0d1e20f1f45.setContent(html_1f6f57fada94081b6a87b598f39a8940);
+            
+        
+
+        polygon_949873657d0c98ae22275bf7879f83f7.bindPopup(popup_2bc08599edf36573eef8d0d1e20f1f45)
+        ;
+
+        
+    
+    
+            polygon_949873657d0c98ae22275bf7879f83f7.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143159fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_0b7e3b820095b2d1d3a084dfd1cf9f98 = L.polygon(
+                [[12.537577236649529, 76.90422030396776], [12.542548406951495, 76.90429231343802], [12.54504764926162, 76.90015499527144], [12.542575796841495, 76.89594594035897], [12.537604867382422, 76.89587407282157], [12.535105549499029, 76.90001111826982]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_105b822c4bad097c94944da4fe6aa6ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e87c4b9c788ab0cfd72717e195b85606 = $(`<div id="html_e87c4b9c788ab0cfd72717e195b85606" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143129fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.540077<br>          <b>Longitude:</b>         76.900083<br><br>          <b>Cell Area:</b>         0.7512 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_105b822c4bad097c94944da4fe6aa6ec.setContent(html_e87c4b9c788ab0cfd72717e195b85606);
+            
+        
+
+        polygon_0b7e3b820095b2d1d3a084dfd1cf9f98.bindPopup(popup_105b822c4bad097c94944da4fe6aa6ec)
+        ;
+
+        
+    
+    
+            polygon_0b7e3b820095b2d1d3a084dfd1cf9f98.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143129fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_821d1ce9a0caae1e83ea14076f2ffe96 = L.polygon(
+                [[12.537549345548292, 76.91256734915063], [12.542520756612381, 76.91263950057798], [12.545020249556082, 76.90850184638461], [12.542548406951495, 76.90429231343802], [12.537577236649529, 76.90422030396776], [12.535077668188483, 76.90835768549306]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_9c05202b06477c52eae2607876ac9fb5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8308b3a16639111fd7fb3d7e238088f5 = $(`<div id="html_8308b3a16639111fd7fb3d7e238088f5" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143167fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.540049<br>          <b>Longitude:</b>         76.908430<br><br>          <b>Cell Area:</b>         0.7513 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_9c05202b06477c52eae2607876ac9fb5.setContent(html_8308b3a16639111fd7fb3d7e238088f5);
+            
+        
+
+        polygon_821d1ce9a0caae1e83ea14076f2ffe96.bindPopup(popup_9c05202b06477c52eae2607876ac9fb5)
+        ;
+
+        
+    
+    
+            polygon_821d1ce9a0caae1e83ea14076f2ffe96.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143167fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_433658a3e60d448c30954cb038f7cd11 = L.polygon(
+                [[12.545128285961164, 76.87511932801559], [12.550098572404671, 76.87519084438516], [12.552596736328715, 76.87105459871563], [12.550124689627317, 76.86684710958895], [12.54515464430302, 76.86677573507426], [12.542656404559409, 76.87091170783741]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_64a9490d43df53a6cd1e81dd9f508fab = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_eb9c84b7ea1141f5681e462925f968f0 = $(`<div id="html_eb9c84b7ea1141f5681e462925f968f0" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143137fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547627<br>          <b>Longitude:</b>         76.870983<br><br>          <b>Cell Area:</b>         0.7508 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_64a9490d43df53a6cd1e81dd9f508fab.setContent(html_eb9c84b7ea1141f5681e462925f968f0);
+            
+        
+
+        polygon_433658a3e60d448c30954cb038f7cd11.bindPopup(popup_64a9490d43df53a6cd1e81dd9f508fab)
+        ;
+
+        
+    
+    
+            polygon_433658a3e60d448c30954cb038f7cd11.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143137fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_8e1f3b21cb2d7c2da611549bf26619c8 = L.polygon(
+                [[12.500394499424832, 76.87447578741244], [12.5053650266819, 76.87454728243881], [12.507864396273368, 76.87041166439619], [12.505393314121491, 76.86620482416407], [12.500423028019519, 76.86613347094945], [12.49792358291282, 76.87026881616126]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_96ee18e266a74641f2e43c73a406cdd3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5b5ea6da18a2f792214174598e6fc7a2 = $(`<div id="html_5b5ea6da18a2f792214174598e6fc7a2" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143025fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502894<br>          <b>Longitude:</b>         76.870340<br><br>          <b>Cell Area:</b>         0.7508 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_96ee18e266a74641f2e43c73a406cdd3.setContent(html_5b5ea6da18a2f792214174598e6fc7a2);
+            
+        
+
+        polygon_8e1f3b21cb2d7c2da611549bf26619c8.bindPopup(popup_96ee18e266a74641f2e43c73a406cdd3)
+        ;
+
+        
+    
+    
+            polygon_8e1f3b21cb2d7c2da611549bf26619c8.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143025fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_349f6b53814477749c158c597b8db05c = L.polygon(
+                [[12.530162321111872, 76.8915935721805], [12.535133170518714, 76.89166536518862], [12.537632237821168, 76.88752865594707], [12.535160531321713, 76.88332042648446], [12.530189922884846, 76.88324877536549], [12.527690779975961, 76.887385211826]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_f9902e36f838756f2b8060bee6440b8b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e4f3deb02ef5d850628403ed1efa1ffe = $(`<div id="html_e4f3deb02ef5d850628403ed1efa1ffe" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143107fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532662<br>          <b>Longitude:</b>         76.887457<br><br>          <b>Cell Area:</b>         0.7510 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_f9902e36f838756f2b8060bee6440b8b.setContent(html_e4f3deb02ef5d850628403ed1efa1ffe);
+            
+        
+
+        polygon_349f6b53814477749c158c597b8db05c.bindPopup(popup_f9902e36f838756f2b8060bee6440b8b)
+        ;
+
+        
+    
+    
+            polygon_349f6b53814477749c158c597b8db05c.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143107fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_c7b773cce8129ab53782191424649710 = L.polygon(
+                [[12.515163078372037, 76.91641620571043], [12.520134730535428, 76.9164884173455], [12.52263495088462, 76.91235090922821], [12.520163594406192, 76.90814146208712], [12.515192182982524, 76.90806939239971], [12.512691887296015, 76.91220662791177]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_b3382bfc54e74fd756999b07cc557625 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ccff87e68a42cc1f99664391f312da31 = $(`<div id="html_ccff87e68a42cc1f99664391f312da31" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143145fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.517663<br>          <b>Longitude:</b>         76.912279<br><br>          <b>Cell Area:</b>         0.7514 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_b3382bfc54e74fd756999b07cc557625.setContent(html_ccff87e68a42cc1f99664391f312da31);
+            
+        
+
+        polygon_c7b773cce8129ab53782191424649710.bindPopup(popup_b3382bfc54e74fd756999b07cc557625)
+        ;
+
+        
+    
+    
+            polygon_c7b773cce8129ab53782191424649710.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143145fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_93e7f3f789ffac65435cac05ee877257 = L.polygon(
+                [[12.522747844071233, 76.87896931658956], [12.527718372215398, 76.87904089321212], [12.530217264596006, 76.87490479313797], [12.527745704470462, 76.8706973892909], [12.522775417423217, 76.87062595451381], [12.5202764494031, 76.87476178174437]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_847ce0caffa74fcaae585f3e05d474b4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_53eb0089113c573177b4ee74ddeadbf2 = $(`<div id="html_53eb0089113c573177b4ee74ddeadbf2" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143115fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.525247<br>          <b>Longitude:</b>         76.874833<br><br>          <b>Cell Area:</b>         0.7509 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_847ce0caffa74fcaae585f3e05d474b4.setContent(html_53eb0089113c573177b4ee74ddeadbf2);
+            
+        
+
+        polygon_93e7f3f789ffac65435cac05ee877257.bindPopup(popup_847ce0caffa74fcaae585f3e05d474b4)
+        ;
+
+        
+    
+    
+            polygon_93e7f3f789ffac65435cac05ee877257.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143115fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_749f4dc9e7e8282ee3b20db9b8091cad = L.polygon(
+                [[12.492805441656092, 76.91191809399102], [12.497777092687224, 76.91199022388248], [12.500277789267946, 76.9078531976795], [12.497806910028997, 76.90364431418375], [12.492835499795712, 76.90357232620622], [12.490334728001995, 76.90770907981651]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_d3ce06476a00420bc18e2d5872ea0f4c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a4c0b733118d96595bd6aa4f1104ad7e = $(`<div id="html_a4c0b733118d96595bd6aa4f1104ad7e" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143335fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.495306<br>          <b>Longitude:</b>         76.907781<br><br>          <b>Cell Area:</b>         0.7513 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_d3ce06476a00420bc18e2d5872ea0f4c.setContent(html_a4c0b733118d96595bd6aa4f1104ad7e);
+            
+        
+
+        polygon_749f4dc9e7e8282ee3b20db9b8091cad.bindPopup(popup_d3ce06476a00420bc18e2d5872ea0f4c)
+        ;
+
+        
+    
+    
+            polygon_749f4dc9e7e8282ee3b20db9b8091cad.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143335fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_b2a6017151bd72434a6fd01b34992888 = L.polygon(
+                [[12.522691917581867, 76.89565848451136], [12.527662927677955, 76.89573034489787], [12.530162321111872, 76.8915935721805], [12.527690779975961, 76.887385211826], [12.522720010815478, 76.88731349333362], [12.520220541853785, 76.89144999330763]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_b1e1e32f27d0fc23d90550d5d4f52828 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_207624e3a1a3073b557a4e11dc130f14 = $(`<div id="html_207624e3a1a3073b557a4e11dc130f14" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143101fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.525191<br>          <b>Longitude:</b>         76.891522<br><br>          <b>Cell Area:</b>         0.7511 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_b1e1e32f27d0fc23d90550d5d4f52828.setContent(html_207624e3a1a3073b557a4e11dc130f14);
+            
+        
+
+        polygon_b2a6017151bd72434a6fd01b34992888.bindPopup(popup_b1e1e32f27d0fc23d90550d5d4f52828)
+        ;
+
+        
+    
+    
+            polygon_b2a6017151bd72434a6fd01b34992888.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143101fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_b3a4af2c15e39a7e1ca89a2066f69fc0 = L.polygon(
+                [[12.522576943387099, 76.92904658885908], [12.527548916418016, 76.92911901706495], [12.530049311918866, 76.92498090061709], [12.527577809691367, 76.92077062851172], [12.522606077272908, 76.92069834229707], [12.520105606467979, 76.92483618620263]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_c1d5c50d233f6b0bceaf399c1697405f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_efb5d0d09e18cc1dfb460fc73c37dc59 = $(`<div id="html_efb5d0d09e18cc1dfb460fc73c37dc59" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860140497fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.525077<br>          <b>Longitude:</b>         76.924909<br><br>          <b>Cell Area:</b>         0.7515 km²<br><br>          <b>Neighbours:</b>         5     </div>     </div>`)[0];
+                popup_c1d5c50d233f6b0bceaf399c1697405f.setContent(html_efb5d0d09e18cc1dfb460fc73c37dc59);
+            
+        
+
+        polygon_b3a4af2c15e39a7e1ca89a2066f69fc0.bindPopup(popup_c1d5c50d233f6b0bceaf399c1697405f)
+        ;
+
+        
+    
+    
+            polygon_b3a4af2c15e39a7e1ca89a2066f69fc0.bindTooltip(
+                `<div>
+                     Inspect cell: 8860140497fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_ea3237a984a635bddfcf6c0325a87aaa = L.polygon(
+                [[12.500365711326253, 76.88281891855155], [12.505336479657796, 76.882890555414], [12.507836099606674, 76.8787546009642], [12.5053650266819, 76.87454728243881], [12.500394499424832, 76.87447578741244], [12.497894804016566, 76.87861146908143]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_eb4fc75b6951cd6eff1334094c9d4298 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_71645e8a2d93586b2e3f7440147218fb = $(`<div id="html_71645e8a2d93586b2e3f7440147218fb" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143153fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502865<br>          <b>Longitude:</b>         76.878683<br><br>          <b>Cell Area:</b>         0.7509 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_eb4fc75b6951cd6eff1334094c9d4298.setContent(html_71645e8a2d93586b2e3f7440147218fb);
+            
+        
+
+        polygon_ea3237a984a635bddfcf6c0325a87aaa.bindPopup(popup_eb4fc75b6951cd6eff1334094c9d4298)
+        ;
+
+        
+    
+    
+            polygon_ea3237a984a635bddfcf6c0325a87aaa.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143153fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_accff2a106353fe06eb5e5427e141a8c = L.polygon(
+                [[12.537492781944167, 76.92926388068499], [12.54246467429003, 76.92933631609934], [12.544964668490973, 76.9251979902419], [12.542492845749953, 76.92098750154358], [12.537521194004562, 76.92091520813484], [12.535021124398147, 76.92505326142485]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_13dc96444dcf08e92140bbb1e2357a90 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9d3596d2199b18adb77e4d133247b39e = $(`<div id="html_9d3596d2199b18adb77e4d133247b39e" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         88601404b3fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.539993<br>          <b>Longitude:</b>         76.925126<br><br>          <b>Cell Area:</b>         0.7515 km²<br><br>          <b>Neighbours:</b>         5     </div>     </div>`)[0];
+                popup_13dc96444dcf08e92140bbb1e2357a90.setContent(html_9d3596d2199b18adb77e4d133247b39e);
+            
+        
+
+        polygon_accff2a106353fe06eb5e5427e141a8c.bindPopup(popup_13dc96444dcf08e92140bbb1e2357a90)
+        ;
+
+        
+    
+    
+            polygon_accff2a106353fe06eb5e5427e141a8c.bindTooltip(
+                `<div>
+                     Inspect cell: 88601404b3fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_f252387123421c09e6b136be3af067eb = L.polygon(
+                [[12.54507478851479, 76.8918089583489], [12.55004555695476, 76.89188075850129], [12.552544222280188, 76.88774383997111], [12.550072194871932, 76.88353539410083], [12.545101667389865, 76.88346373585202], [12.542602926356645, 76.88760038157596]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_c7dcec1523b6c652dd7d2b0b82d7c08a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3298660d064ea41ca93bc5e04b60730c = $(`<div id="html_3298660d064ea41ca93bc5e04b60730c" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143123fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.547574<br>          <b>Longitude:</b>         76.887672<br><br>          <b>Cell Area:</b>         0.7510 km²<br><br>          <b>Neighbours:</b>         4     </div>     </div>`)[0];
+                popup_c7dcec1523b6c652dd7d2b0b82d7c08a.setContent(html_3298660d064ea41ca93bc5e04b60730c);
+            
+        
+
+        polygon_f252387123421c09e6b136be3af067eb.bindPopup(popup_c7dcec1523b6c652dd7d2b0b82d7c08a)
+        ;
+
+        
+    
+    
+            polygon_f252387123421c09e6b136be3af067eb.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143123fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_f70bfce5e9e71932c82e15a0cd69041f = L.polygon(
+                [[12.537659348040002, 76.87918405357917], [12.54262979557118, 76.87925563732387], [12.545128285961164, 76.87511932801559], [12.542656404559409, 76.87091170783741], [12.53768619811316, 76.87084026595258], [12.535187631982238, 76.8749763023921]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_50e9baf76daae9dc1111cf7b7909696d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0d9e796a9b7f1ea099ea82bdda362dcc = $(`<div id="html_0d9e796a9b7f1ea099ea82bdda362dcc" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143131fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.540158<br>          <b>Longitude:</b>         76.875048<br><br>          <b>Cell Area:</b>         0.7508 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_50e9baf76daae9dc1111cf7b7909696d.setContent(html_0d9e796a9b7f1ea099ea82bdda362dcc);
+            
+        
+
+        polygon_f70bfce5e9e71932c82e15a0cd69041f.bindPopup(popup_50e9baf76daae9dc1111cf7b7909696d)
+        ;
+
+        
+    
+    
+            polygon_f70bfce5e9e71932c82e15a0cd69041f.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143131fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_16af7d2332d02bf46928550625f95b76 = L.polygon(
+                [[12.530077954680523, 76.91663284780175], [12.5350495265129, 76.91670506662318], [12.537549345548292, 76.91256734915063], [12.535077668188483, 76.90835768549306], [12.53010633708385, 76.90828560863368], [12.527606442609766, 76.91242305347586]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_c189c8ab29427e5a2dfd1ec711d870da = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d4b2f9c05e7b8b0773f080a4367143c6 = $(`<div id="html_d4b2f9c05e7b8b0773f080a4367143c6" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143161fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.532578<br>          <b>Longitude:</b>         76.912495<br><br>          <b>Cell Area:</b>         0.7513 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_c189c8ab29427e5a2dfd1ec711d870da.setContent(html_d4b2f9c05e7b8b0773f080a4367143c6);
+            
+        
+
+        polygon_16af7d2332d02bf46928550625f95b76.bindPopup(popup_c189c8ab29427e5a2dfd1ec711d870da)
+        ;
+
+        
+    
+    
+            polygon_16af7d2332d02bf46928550625f95b76.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143161fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_980e8e5d23eefa99028f12cc747e24b6 = L.polygon(
+                [[12.500217875687971, 76.92454678617432], [12.505189848181034, 76.92461913258163], [12.507690719866341, 76.92048149803945], [12.505219694236969, 76.91627178962584], [12.500247962414628, 76.91619958517606], [12.497747015549441, 76.92033694718842]],
+                {"bubblingMouseEvents": true, "color": "#1e40af", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.35, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+        
+    
+        var popup_aedfd990f459bc8d9a7293be10ede859 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b499c6ba990e7d91d306c07c0890370e = $(`<div id="html_b499c6ba990e7d91d306c07c0890370e" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial">         <h3 style="color:#1d4ed8">             H3 Cell Explorer         </h3>          <b>H3 Index:</b><br>         8860143327fffff<br><br>          <b>Resolution:</b>         8<br><br>          <b>Latitude:</b>         12.502719<br>          <b>Longitude:</b>         76.920409<br><br>          <b>Cell Area:</b>         0.7515 km²<br><br>          <b>Neighbours:</b>         6     </div>     </div>`)[0];
+                popup_aedfd990f459bc8d9a7293be10ede859.setContent(html_b499c6ba990e7d91d306c07c0890370e);
+            
+        
+
+        polygon_980e8e5d23eefa99028f12cc747e24b6.bindPopup(popup_aedfd990f459bc8d9a7293be10ede859)
+        ;
+
+        
+    
+    
+            polygon_980e8e5d23eefa99028f12cc747e24b6.bindTooltip(
+                `<div>
+                     Inspect cell: 8860143327fffff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_2a1c4c6e2d6d4fd273a6e3262cd575ad.fitBounds(
+                [[12.495245876787386, 76.86199825915821], [12.547652691664208, 76.92940875391679]],
+                {}
+            );
+        
+    
+            var layer_control_15e7b27b5ddbe9c5a3c1d33b4e2ffb3d_layers = {
+                base_layers : {
+                    "Street Map" : tile_layer_3dd3f766ae33f621fef7527a97952c95,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_15e7b27b5ddbe9c5a3c1d33b4e2ffb3d = L.control.layers(
+                layer_control_15e7b27b5ddbe9c5a3c1d33b4e2ffb3d_layers.base_layers,
+                layer_control_15e7b27b5ddbe9c5a3c1d33b4e2ffb3d_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_2a1c4c6e2d6d4fd273a6e3262cd575ad);
+
+        
+</script>
+</html>

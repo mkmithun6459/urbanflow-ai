@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0fee621a807f9966bf29062f661dbf45 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+<div style="
+position:fixed;top:15px;left:60px;z-index:9999;
+background:white;padding:14px;border-radius:10px;
+box-shadow:0 2px 10px #777;font-family:Arial;
+">
+<strong>URBANFLOW AI</strong><br>
+<small>H3 Mobility Intelligence · Demo Data</small>
+<hr style="margin:8px 0">
+<button onclick="setH3Mode('crowd')">Crowd Density</button>
+<button onclick="setH3Mode('transport')">Transport Activity</button>
+<button onclick="setH3Mode('pressure')">Mobility Pressure</button>
+<p id="mode-label" style="font-size:12px;margin-bottom:0">
+Showing: Crowd Density
+</p>
+</div>
+    
+<script>
+function setH3Mode(mode) {
+    var layer = geo_json_743a8369bd759d2ee5746870f9814e7c;
+
+    layer.eachLayer(function(cell) {
+        var p = cell.feature.properties;
+        var color = p.crowd_color;
+
+        if (mode === "transport") {
+            color = p.transport_color;
+        } else if (mode === "pressure") {
+            color = p.pressure_color;
+        }
+
+        cell.setStyle({
+            fillColor: color,
+            color: "#334155",
+            weight: 1,
+            fillOpacity: 0.72
+        });
+    });
+
+    var labels = {
+        crowd: "Crowd Density",
+        transport: "Transport Activity",
+        pressure: "Mobility Pressure"
+    };
+
+    document.getElementById("mode-label").innerText =
+        "Showing: " + labels[mode];
+}
+</script>
+    
+            <div class="folium-map" id="map_0fee621a807f9966bf29062f661dbf45" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0fee621a807f9966bf29062f661dbf45 = L.map(
+                "map_0fee621a807f9966bf29062f661dbf45",
+                {
+                    center: [12.521667533123894, 76.89564614668366],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_bd5aa5ce453bf982e33113a03fa583ce = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_bd5aa5ce453bf982e33113a03fa583ce.addTo(map_0fee621a807f9966bf29062f661dbf45);
+        
+    
+        function geo_json_743a8369bd759d2ee5746870f9814e7c_styler(feature) {
+            switch(feature.properties.h3_index) {
+                case "8860143155fffff": case "8860143141fffff": case "8860143111fffff": case "8860140493fffff": case "88601404bbfffff": case "886014316bfffff": case "886014310bfffff": case "8860143169fffff": case "8860143143fffff": case "8860143121fffff": case "8860143a5bfffff": case "886014316dfffff": case "886014314bfffff": case "8860143159fffff": case "8860143129fffff": case "8860140497fffff": case "8860143131fffff": 
+                    return {"color": "#334155", "fillColor": "#dc2626", "fillOpacity": 0.72, "weight": 1};
+                case "8860143133fffff": case "8860143117fffff": case "8860143337fffff": case "88601431edfffff": case "8860143323fffff": case "886014312dfffff": case "8860143157fffff": case "886014315bfffff": case "8860143113fffff": case "886014311dfffff": case "8860143325fffff": case "886014311bfffff": case "8860143167fffff": case "8860143025fffff": case "8860143335fffff": case "8860143123fffff": 
+                    return {"color": "#334155", "fillColor": "#f97316", "fillOpacity": 0.72, "weight": 1};
+                case "8860143103fffff": case "886014302dfffff": case "8860143147fffff": case "8860143ad9fffff": case "886014313bfffff": case "8860143119fffff": case "886014312bfffff": case "8860143321fffff": case "8860143105fffff": case "8860143151fffff": case "886014313dfffff": case "886014314dfffff": case "886014310dfffff": case "8860140491fffff": case "8860143137fffff": case "8860143107fffff": case "8860143115fffff": case "8860143153fffff": case "8860143327fffff": 
+                    return {"color": "#334155", "fillColor": "#22c55e", "fillOpacity": 0.72, "weight": 1};
+                default:
+                    return {"color": "#334155", "fillColor": "#eab308", "fillOpacity": 0.72, "weight": 1};
+            }
+        }
+
+        function geo_json_743a8369bd759d2ee5746870f9814e7c_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_743a8369bd759d2ee5746870f9814e7c = L.geoJson(null, {
+                onEachFeature: geo_json_743a8369bd759d2ee5746870f9814e7c_onEachFeature,
+            
+                style: geo_json_743a8369bd759d2ee5746870f9814e7c_styler,
+            ...{
+}
+        });
+
+        function geo_json_743a8369bd759d2ee5746870f9814e7c_add (data) {
+            geo_json_743a8369bd759d2ee5746870f9814e7c
+                .addData(data);
+        }
+            geo_json_743a8369bd759d2ee5746870f9814e7c_add({"features": [{"geometry": {"coordinates": [[[76.8954429176517, 12.50777872721383], [76.8955147708884, 12.512749817275152], [76.89137820744266, 12.515249612151809], [76.88717006348453, 12.512778392391944], [76.8870983521276, 12.507807543278165], [76.89123464285511, 12.50530767297519], [76.8954429176517, 12.50777872721383]]], "type": "Polygon"}, "properties": {"area_km2": 0.7510978342645348, "boundary": "((12.50777872721383, 76.8954429176517), (12.512749817275152, 76.8955147708884), (12.515249612151809, 76.89137820744266), (12.512778392391944, 76.88717006348453), (12.507807543278165, 76.8870983521276), (12.50530767297519, 76.89123464285511))", "bus_trips_per_hour": 0, "buses_present": 1, "crowd_color": "#dc2626", "crowd_count": 325, "crowd_level": "Critical", "crowd_transport_ratio": 54.17, "h3_index": "8860143155fffff", "latitude": 12.510278655834062, "longitude": 76.89130642395854, "other_transit_count": 5, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.90828560863368, 12.53010633708385], [76.90835768549306, 12.535077668188483], [76.90422030396776, 12.537577236649529], [76.90001111826982, 12.535105549499029], [76.89993918334821, 12.530134459202934], [76.90407629219284, 12.527634815247263], [76.90828560863368, 12.53010633708385]]], "type": "Polygon"}, "properties": {"area_km2": 0.751235856195372, "boundary": "((12.53010633708385, 76.90828560863368), (12.535077668188483, 76.90835768549306), (12.537577236649529, 76.90422030396776), (12.535105549499029, 76.90001111826982), (12.530134459202934, 76.89993918334821), (12.527634815247263, 76.90407629219284))", "bus_trips_per_hour": 7, "buses_present": 3, "crowd_color": "#eab308", "crowd_count": 160, "crowd_level": "Moderate", "crowd_transport_ratio": 40.0, "h3_index": "8860143163fffff", "latitude": 12.532606039389885, "longitude": 76.90414829688609, "other_transit_count": 1, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 4}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87084026595258, 12.53768619811316], [76.87091170783741, 12.542656404559409], [76.86677573507426, 12.54515464430302], [76.86256859335111, 12.542682753395646], [76.86249729330184, 12.53771278811493], [76.86663299314618, 12.535214472574529], [76.87084026595258, 12.53768619811316]]], "type": "Polygon"}, "properties": {"area_km2": 0.7507308221836355, "boundary": "((12.53768619811316, 76.87084026595258), (12.542656404559409, 76.87091170783741), (12.54515464430302, 76.86677573507426), (12.542682753395646, 76.86256859335111), (12.53771278811493, 76.86249729330184), (12.535214472574529, 76.86663299314618))", "bus_trips_per_hour": 17, "buses_present": 1, "crowd_color": "#f97316", "crowd_count": 282, "crowd_level": "High", "crowd_transport_ratio": 282.0, "h3_index": "8860143133fffff", "latitude": 12.540184571927218, "longitude": 76.86670436292671, "other_transit_count": 0, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#eff6ff", "transport_count": 1}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87062595451381, 12.522775417423217], [76.8706973892909, 12.527745704470462], [76.86656162573257, 12.530244346319563], [76.86235470029685, 12.527772776815315], [76.86228340734091, 12.522802730945628], [76.86641889800562, 12.52030401340114], [76.87062595451381, 12.522775417423217]]], "type": "Polygon"}, "properties": {"area_km2": 0.7507490702461354, "boundary": "((12.522775417423217, 76.87062595451381), (12.527745704470462, 76.8706973892909), (12.530244346319563, 76.86656162573257), (12.527772776815315, 76.86235470029685), (12.522802730945628, 76.86228340734091), (12.52030401340114, 76.86641889800562))", "bus_trips_per_hour": 1, "buses_present": 6, "crowd_color": "#f97316", "crowd_count": 247, "crowd_level": "High", "crowd_transport_ratio": 41.17, "h3_index": "8860143117fffff", "latitude": 12.525274193236905, "longitude": 76.86649026068577, "other_transit_count": 0, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.88731349333362, 12.522720010815478], [76.887385211826, 12.527690779975961], [76.88324877536549, 12.530189922884846], [76.87904089321212, 12.527718372215398], [76.87896931658956, 12.522747844071233], [76.88310548025657, 12.520248625578697], [76.88731349333362, 12.522720010815478]]], "type": "Polygon"}, "properties": {"area_km2": 0.7509695306366796, "boundary": "((12.522720010815478, 76.88731349333362), (12.527690779975961, 76.887385211826), (12.530189922884846, 76.88324877536549), (12.527718372215398, 76.87904089321212), (12.522747844071233, 76.87896931658956), (12.520248625578697, 76.88310548025657))", "bus_trips_per_hour": 7, "buses_present": 3, "crowd_color": "#22c55e", "crowd_count": 83, "crowd_level": "Low", "crowd_transport_ratio": 11.86, "h3_index": "8860143103fffff", "latitude": 12.525219287612293, "longitude": 76.88317712662288, "other_transit_count": 4, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 7}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.90357232620622, 12.492835499795712], [76.90364431418375, 12.497806910028997], [76.89950762391987, 12.500307356321716], [76.89529921832738, 12.497836467648547], [76.89522737223948, 12.492865298293902], [76.89936378986047, 12.490364776732275], [76.90357232620622, 12.492835499795712]]], "type": "Polygon"}, "properties": {"area_km2": 0.7512259706045705, "boundary": "((12.492835499795712, 76.90357232620622), (12.497806910028997, 76.90364431418375), (12.500307356321716, 76.89950762391987), (12.497836467648547, 76.89529921832738), (12.492865298293902, 76.89522737223948), (12.490364776732275, 76.89936378986047))", "bus_trips_per_hour": 17, "buses_present": 0, "crowd_color": "#f97316", "crowd_count": 260, "crowd_level": "High", "crowd_transport_ratio": 260.0, "h3_index": "8860143337fffff", "latitude": 12.49533607968755, "longitude": 76.8994357056976, "other_transit_count": 1, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#eff6ff", "transport_count": 1}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.91213449084275, 12.507720315581865], [76.91220662791177, 12.512691887296015], [76.90806939239971, 12.515192182982524], [76.90386029244249, 12.512720982267831], [76.90378829730179, 12.507749651339722], [76.90792526019601, 12.505249280338715], [76.91213449084275, 12.507720315581865]]], "type": "Polygon"}, "properties": {"area_km2": 0.7513181595933843, "boundary": "((12.507720315581865, 76.91213449084275), (12.512691887296015, 76.91220662791177), (12.515192182982524, 76.90806939239971), (12.512720982267831, 76.90386029244249), (12.507749651339722, 76.90378829730179), (12.505249280338715, 76.90792526019601))", "bus_trips_per_hour": 13, "buses_present": 8, "crowd_color": "#dc2626", "crowd_count": 339, "crowd_level": "Critical", "crowd_transport_ratio": 37.67, "h3_index": "8860143141fffff", "latitude": 12.510220744935122, "longitude": 76.90799732510271, "other_transit_count": 1, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 9}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.86613347094945, 12.500423028019519], [76.86620482416407, 12.505393314121491], [76.86206954265798, 12.507892433352245], [76.85786318082415, 12.505421342050598], [76.85779196939694, 12.500451297184302], [76.86192697802221, 12.497952102382479], [76.86613347094945, 12.500423028019519]]], "type": "Polygon"}, "properties": {"area_km2": 0.7507210240136853, "boundary": "((12.500423028019519, 76.86613347094945), (12.505393314121491, 76.86620482416407), (12.507892433352245, 76.86206954265798), (12.505421342050598, 76.85786318082415), (12.500451297184302, 76.85779196939694), (12.497952102382479, 76.86192697802221))", "bus_trips_per_hour": 0, "buses_present": 4, "crowd_color": "#eab308", "crowd_count": 175, "crowd_level": "Moderate", "crowd_transport_ratio": 35.0, "h3_index": "8860143027fffff", "latitude": 12.502922281075044, "longitude": 76.86199825915821, "other_transit_count": 1, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 5}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.86656162573257, 12.530244346319563], [76.86663299314618, 12.535214472574529], [76.86249729330184, 12.53771278811493], [76.85829049898113, 12.535241053172866], [76.85821927338368, 12.530271168129715], [76.86235470029685, 12.527772776815315], [76.86656162573257, 12.530244346319563]]], "type": "Polygon"}, "properties": {"area_km2": 0.7506848362710749, "boundary": "((12.530244346319563, 76.86656162573257), (12.535214472574529, 76.86663299314618), (12.53771278811493, 76.86249729330184), (12.535241053172866, 76.85829049898113), (12.530271168129715, 76.85821927338368), (12.527772776815315, 76.86235470029685))", "bus_trips_per_hour": 10, "buses_present": 6, "crowd_color": "#f97316", "crowd_count": 267, "crowd_level": "High", "crowd_transport_ratio": 33.38, "h3_index": "88601431edfffff", "latitude": 12.532742795896606, "longitude": 76.8624259956171, "other_transit_count": 2, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 8}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87853990669993, 12.492924116661294], [76.87861146908143, 12.497894804016566], [76.87447578741244, 12.500394499424832], [76.87026881616126, 12.49792358291282], [76.87019739559648, 12.49295313667822], [76.87433280447223, 12.490453365833448], [76.87853990669993, 12.492924116661294]]], "type": "Polygon"}, "properties": {"area_km2": 0.7508953614243336, "boundary": "((12.492924116661294, 76.87853990669993), (12.497894804016566, 76.87861146908143), (12.500394499424832, 76.87447578741244), (12.49792358291282, 76.87026881616126), (12.49295313667822, 76.87019739559648), (12.490453365833448, 76.87433280447223))", "bus_trips_per_hour": 10, "buses_present": 3, "crowd_color": "#22c55e", "crowd_count": 86, "crowd_level": "Low", "crowd_transport_ratio": 28.67, "h3_index": "886014302dfffff", "latitude": 12.495423945783802, "longitude": 76.87440429475696, "other_transit_count": 0, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 3}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.90806939239971, 12.515192182982524], [76.90814146208712, 12.520163594406192], [76.9040042898879, 12.52266356429627], [76.89979532066279, 12.520192198154326], [76.89972339289874, 12.515221027551101], [76.90386029244249, 12.512720982267831], [76.90806939239971, 12.515192182982524]]], "type": "Polygon"}, "properties": {"area_km2": 0.7512540482858632, "boundary": "((12.515192182982524, 76.90806939239971), (12.520163594406192, 76.90814146208712), (12.52266356429627, 76.9040042898879), (12.520192198154326, 76.89979532066279), (12.515221027551101, 76.89972339289874), (12.512720982267831, 76.90386029244249))", "bus_trips_per_hour": 3, "buses_present": 6, "crowd_color": "#22c55e", "crowd_count": 86, "crowd_level": "Low", "crowd_transport_ratio": 10.75, "h3_index": "8860143147fffff", "latitude": 12.517692286611572, "longitude": 76.90393228997115, "other_transit_count": 2, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 8}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87469027960466, 12.515306001745648], [76.87476178174437, 12.5202764494031], [76.87062595451381, 12.522775417423217], [76.86641889800562, 12.52030401340114], [76.86634753769204, 12.515333806886913], [76.87048309206658, 12.512834763250066], [76.87469027960466, 12.515306001745648]]], "type": "Polygon"}, "properties": {"area_km2": 0.7508132624724033, "boundary": "((12.515306001745648, 76.87469027960466), (12.5202764494031, 76.87476178174437), (12.522775417423217, 76.87062595451381), (12.52030401340114, 76.86641889800562), (12.515333806886913, 76.86634753769204), (12.512834763250066, 76.87048309206658))", "bus_trips_per_hour": 19, "buses_present": 5, "crowd_color": "#dc2626", "crowd_count": 356, "crowd_level": "Critical", "crowd_transport_ratio": 50.86, "h3_index": "8860143111fffff", "latitude": 12.517805103658228, "longitude": 76.87055452210575, "other_transit_count": 2, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 7}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92476383259564, 12.515133713645724], [76.92483618620263, 12.520105606467979], [76.92069834229707, 12.522606077272908], [76.9164884173455, 12.520134730535428], [76.91641620571043, 12.515163078372037], [76.92055377706107, 12.512662532285733], [76.92476383259564, 12.515133713645724]]], "type": "Polygon"}, "properties": {"area_km2": 0.751474297046655, "boundary": "((12.515133713645724, 76.92476383259564), (12.520105606467979, 76.92483618620263), (12.522606077272908, 76.92069834229707), (12.520134730535428, 76.9164884173455), (12.515163078372037, 76.91641620571043), (12.512662532285733, 76.92055377706107))", "bus_trips_per_hour": 14, "buses_present": 0, "crowd_color": "#dc2626", "crowd_count": 341, "crowd_level": "Critical", "crowd_transport_ratio": 85.25, "h3_index": "8860140493fffff", "latitude": 12.51763431811281, "longitude": 76.92062605848024, "other_transit_count": 4, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 4}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.89972339289874, 12.515221027551101], [76.89979532066279, 12.520192198154326], [76.89565848451136, 12.522691917581867], [76.89144999330763, 12.520220541853785], [76.89137820744266, 12.515249612151809], [76.8955147708884, 12.512749817275152], [76.89972339289874, 12.515221027551101]]], "type": "Polygon"}, "properties": {"area_km2": 0.7511438878275881, "boundary": "((12.515221027551101, 76.89972339289874), (12.520192198154326, 76.89979532066279), (12.522691917581867, 76.89565848451136), (12.520220541853785, 76.89144999330763), (12.515249612151809, 76.89137820744266), (12.512749817275152, 76.8955147708884))", "bus_trips_per_hour": 2, "buses_present": 6, "crowd_color": "#eab308", "crowd_count": 107, "crowd_level": "Moderate", "crowd_transport_ratio": 10.7, "h3_index": "8860143109fffff", "latitude": 12.51772088075605, "longitude": 76.89558662650823, "other_transit_count": 4, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 10}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.89950762391987, 12.500307356321716], [76.89957954452741, 12.505278606560154], [76.8954429176517, 12.50777872721383], [76.89123464285511, 12.50530767297519], [76.89116286413226, 12.500336663649872], [76.89529921832738, 12.497836467648547], [76.89950762391987, 12.500307356321716]]], "type": "Polygon"}, "properties": {"area_km2": 0.7511619233559819, "boundary": "((12.500307356321716, 76.89950762391987), (12.505278606560154, 76.89957954452741), (12.50777872721383, 76.8954429176517), (12.50530767297519, 76.89123464285511), (12.500336663649872, 76.89116286413226), (12.497836467648547, 76.89529921832738))", "bus_trips_per_hour": 18, "buses_present": 5, "crowd_color": "#eab308", "crowd_count": 159, "crowd_level": "Moderate", "crowd_transport_ratio": 26.5, "h3_index": "886014315dfffff", "latitude": 12.502807610646762, "longitude": 76.89537106679809, "other_transit_count": 1, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92026467535875, 12.492775123801268], [76.92033694718842, 12.497747015549441], [76.91619958517606, 12.500247962414628], [76.91199022388248, 12.497777092687224], [76.91191809399102, 12.492805441656092], [76.91605518346095, 12.490304419633823], [76.92026467535875, 12.492775123801268]]], "type": "Polygon"}, "properties": {"area_km2": 0.7514462566270426, "boundary": "((12.492775123801268, 76.92026467535875), (12.497747015549441, 76.92033694718842), (12.500247962414628, 76.91619958517606), (12.497777092687224, 76.91199022388248), (12.492805441656092, 76.91191809399102), (12.490304419633823, 76.91605518346095))", "bus_trips_per_hour": 1, "buses_present": 1, "crowd_color": "#f97316", "crowd_count": 274, "crowd_level": "High", "crowd_transport_ratio": 45.67, "h3_index": "8860143323fffff", "latitude": 12.495276204188693, "longitude": 76.91612738312115, "other_transit_count": 5, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.86677573507426, 12.54515464430302], [76.86684710958895, 12.550124689627317], [76.8627112005439, 12.55262260284599], [76.85850418994663, 12.550150546614274], [76.85843295726247, 12.545180742489737], [76.86256859335111, 12.542682753395646], [76.86677573507426, 12.54515464430302]]], "type": "Polygon"}, "properties": {"area_km2": 0.7506665144712983, "boundary": "((12.54515464430302, 76.86677573507426), (12.550124689627317, 76.86684710958895), (12.55262260284599, 76.8627112005439), (12.550150546614274, 76.85850418994663), (12.545180742489737, 76.85843295726247), (12.542682753395646, 76.86256859335111))", "bus_trips_per_hour": 2, "buses_present": 4, "crowd_color": "#22c55e", "crowd_count": 100, "crowd_level": "Moderate", "crowd_transport_ratio": 20.0, "h3_index": "8860143ad9fffff", "latitude": 12.547652691664208, "longitude": 76.86263989576508, "other_transit_count": 1, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 5}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.9333297668442, 12.530020408724797], [76.9334022696625, 12.534992461770097], [76.92926388068499, 12.537492781944167], [76.92505326142485, 12.535021124398147], [76.92498090061709, 12.530049311918866], [76.92911901706495, 12.527548916418016], [76.9333297668442, 12.530020408724797]]], "type": "Polygon"}, "properties": {"area_km2": 0.7515661798699562, "boundary": "((12.530020408724797, 76.9333297668442), (12.534992461770097, 76.9334022696625), (12.537492781944167, 76.92926388068499), (12.535021124398147, 76.92505326142485), (12.530049311918866, 76.92498090061709), (12.527548916418016, 76.92911901706495))", "bus_trips_per_hour": 12, "buses_present": 1, "crowd_color": "#dc2626", "crowd_count": 322, "crowd_level": "Critical", "crowd_transport_ratio": 107.33, "h3_index": "88601404bbfffff", "latitude": 12.532520862628601, "longitude": 76.92919144767355, "other_transit_count": 2, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 3}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.90850184638461, 12.545020249556082], [76.908573930417, 12.549991499669726], [76.90443633954463, 12.552490666383854], [76.90022693735168, 12.550018658578797], [76.90015499527144, 12.54504764926162], [76.90429231343802, 12.542548406951495], [76.90850184638461, 12.545020249556082]]], "type": "Polygon"}, "properties": {"area_km2": 0.7512175119748865, "boundary": "((12.545020249556082, 76.90850184638461), (12.549991499669726, 76.908573930417), (12.552490666383854, 76.90443633954463), (12.550018658578797, 76.90022693735168), (12.54504764926162, 76.90015499527144), (12.542548406951495, 76.90429231343802))", "bus_trips_per_hour": 5, "buses_present": 5, "crowd_color": "#f97316", "crowd_count": 203, "crowd_level": "High", "crowd_transport_ratio": 29.0, "h3_index": "886014312dfffff", "latitude": 12.547519550221146, "longitude": 76.90436432529694, "other_transit_count": 2, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 7}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.88324877536549, 12.530189922884846], [76.88332042648446, 12.535160531321713], [76.87918405357917, 12.537659348040002], [76.8749763023921, 12.535187631982238], [76.87490479313797, 12.530217264596006], [76.87904089321212, 12.527718372215398], [76.88324877536549, 12.530189922884846]]], "type": "Polygon"}, "properties": {"area_km2": 0.750905316144279, "boundary": "((12.530189922884846, 76.88324877536549), (12.535160531321713, 76.88332042648446), (12.537659348040002, 76.87918405357917), (12.535187631982238, 76.8749763023921), (12.530217264596006, 76.87490479313797), (12.527718372215398, 76.87904089321212))", "bus_trips_per_hour": 8, "buses_present": 3, "crowd_color": "#eab308", "crowd_count": 181, "crowd_level": "Moderate", "crowd_transport_ratio": 22.62, "h3_index": "8860143139fffff", "latitude": 12.53268887356319, "longitude": 76.87911247220862, "other_transit_count": 5, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 8}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.91235090922821, 12.52263495088462], [76.91242305347586, 12.527606442609766], [76.90828560863368, 12.53010633708385], [76.90407629219284, 12.527634815247263], [76.9040042898879, 12.52266356429627], [76.90814146208712, 12.520163594406192], [76.91235090922821, 12.52263495088462]]], "type": "Polygon"}, "properties": {"area_km2": 0.7513000413644911, "boundary": "((12.52263495088462, 76.91235090922821), (12.527606442609766, 76.91242305347586), (12.53010633708385, 76.90828560863368), (12.527634815247263, 76.90407629219284), (12.52266356429627, 76.9040042898879), (12.520163594406192, 76.90814146208712))", "bus_trips_per_hour": 19, "buses_present": 1, "crowd_color": "#dc2626", "crowd_count": 341, "crowd_level": "Critical", "crowd_transport_ratio": 56.83, "h3_index": "886014316bfffff", "latitude": 12.525134979131545, "longitude": 76.90821353416509, "other_transit_count": 5, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87490479313797, 12.530217264596006], [76.8749763023921, 12.535187631982238], [76.87084026595258, 12.53768619811316], [76.86663299314618, 12.535214472574529], [76.86656162573257, 12.530244346319563], [76.8706973892909, 12.527745704470462], [76.87490479313797, 12.530217264596006]]], "type": "Polygon"}, "properties": {"area_km2": 0.7507950881708343, "boundary": "((12.530217264596006, 76.87490479313797), (12.535187631982238, 76.8749763023921), (12.53768619811316, 76.87084026595258), (12.535214472574529, 76.86663299314618), (12.530244346319563, 76.86656162573257), (12.527745704470462, 76.8706973892909))", "bus_trips_per_hour": 7, "buses_present": 8, "crowd_color": "#22c55e", "crowd_count": 98, "crowd_level": "Low", "crowd_transport_ratio": 10.89, "h3_index": "886014313bfffff", "latitude": 12.532715964725307, "longitude": 76.87076882643711, "other_transit_count": 1, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 9}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87019739559648, 12.49295313667822], [76.87026881616126, 12.49792358291282], [76.86613347094945, 12.500423028019519], [76.86192697802221, 12.497952102382479], [76.86185569924986, 12.492981897349162], [76.86599077161837, 12.490482376750114], [76.87019739559648, 12.49295313667822]]], "type": "Polygon"}, "properties": {"area_km2": 0.7507851104349789, "boundary": "((12.49295313667822, 76.87019739559648), (12.49792358291282, 76.87026881616126), (12.500423028019519, 76.86613347094945), (12.497952102382479, 76.86192697802221), (12.492981897349162, 76.86185569924986), (12.490482376750114, 76.86599077161837))", "bus_trips_per_hour": 8, "buses_present": 6, "crowd_color": "#eab308", "crowd_count": 177, "crowd_level": "Moderate", "crowd_transport_ratio": 16.09, "h3_index": "8860143021fffff", "latitude": 12.495452715537514, "longitude": 76.86606212010093, "other_transit_count": 5, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 11}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.89137820744266, 12.515249612151809], [76.89144999330763, 12.520220541853785], [76.88731349333362, 12.522720010815478], [76.88310548025657, 12.520248625578697], [76.88303383626639, 12.515277936858633], [76.88717006348453, 12.512778392391944], [76.89137820744266, 12.515249612151809]]], "type": "Polygon"}, "properties": {"area_km2": 0.7510337033522331, "boundary": "((12.515249612151809, 76.89137820744266), (12.520220541853785, 76.89144999330763), (12.522720010815478, 76.88731349333362), (12.520248625578697, 76.88310548025657), (12.515277936858633, 76.88303383626639), (12.512778392391944, 76.88717006348453))", "bus_trips_per_hour": 7, "buses_present": 8, "crowd_color": "#dc2626", "crowd_count": 359, "crowd_level": "Critical", "crowd_transport_ratio": 27.62, "h3_index": "886014310bfffff", "latitude": 12.517749214929262, "longitude": 76.88724177721983, "other_transit_count": 5, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 13}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.91619958517606, 12.500247962414628], [76.91627178962584, 12.505219694236969], [76.91213449084275, 12.507720315581865], [76.90792526019601, 12.505249280338715], [76.9078531976795, 12.500277789267946], [76.91199022388248, 12.497777092687224], [76.91619958517606, 12.500247962414628]]], "type": "Polygon"}, "properties": {"area_km2": 0.7513822290492457, "boundary": "((12.500247962414628, 76.91619958517606), (12.505219694236969, 76.91627178962584), (12.507720315581865, 76.91213449084275), (12.505249280338715, 76.90792526019601), (12.500277789267946, 76.9078531976795), (12.497777092687224, 76.91199022388248))", "bus_trips_per_hour": 7, "buses_present": 0, "crowd_color": "#eab308", "crowd_count": 159, "crowd_level": "Moderate", "crowd_transport_ratio": 159.0, "h3_index": "8860143149fffff", "latitude": 12.502748717354038, "longitude": 76.91206235616636, "other_transit_count": 0, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#eff6ff", "transport_count": 0}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92069834229707, 12.522606077272908], [76.92077062851172, 12.527577809691367], [76.91663284780175, 12.530077954680523], [76.91242305347586, 12.527606442609766], [76.91235090922821, 12.52263495088462], [76.9164884173455, 12.520134730535428], [76.92069834229707, 12.522606077272908]]], "type": "Polygon"}, "properties": {"area_km2": 0.7514101635313111, "boundary": "((12.522606077272908, 76.92069834229707), (12.527577809691367, 76.92077062851172), (12.530077954680523, 76.91663284780175), (12.527606442609766, 76.91242305347586), (12.52263495088462, 76.91235090922821), (12.520134730535428, 76.9164884173455))", "bus_trips_per_hour": 12, "buses_present": 5, "crowd_color": "#dc2626", "crowd_count": 358, "crowd_level": "Critical", "crowd_transport_ratio": 51.14, "h3_index": "8860143169fffff", "latitude": 12.52510635599647, "longitude": 76.9165606313759, "other_transit_count": 2, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 7}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.8787546009642, 12.507836099606674], [76.8788261704657, 12.512806707692244], [76.87469027960466, 12.515306001745648], [76.87048309206658, 12.512834763250066], [76.87041166439619, 12.507864396273368], [76.87454728243881, 12.5053650266819], [76.8787546009642, 12.507836099606674]]], "type": "Polygon"}, "properties": {"area_km2": 0.7508774129317258, "boundary": "((12.507836099606674, 76.8787546009642), (12.512806707692244, 76.8788261704657), (12.515306001745648, 76.87469027960466), (12.512834763250066, 76.87048309206658), (12.507864396273368, 76.87041166439619), (12.5053650266819, 76.87454728243881))", "bus_trips_per_hour": 18, "buses_present": 3, "crowd_color": "#22c55e", "crowd_count": 62, "crowd_level": "Low", "crowd_transport_ratio": 7.75, "h3_index": "8860143119fffff", "latitude": 12.510335527480374, "longitude": 76.87461877983617, "other_transit_count": 5, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 8}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92882931865653, 12.50766086411929], [76.92890173965499, 12.512632917163057], [76.92476383259564, 12.515133713645724], [76.92055377706107, 12.512662532285733], [76.92048149803945, 12.507690719866341], [76.92461913258163, 12.505189848181034], [76.92882931865653, 12.50766086411929]]], "type": "Polygon"}, "properties": {"area_km2": 0.7515383886943863, "boundary": "((12.50766086411929, 76.92882931865653), (12.512632917163057, 76.92890173965499), (12.515133713645724, 76.92476383259564), (12.512662532285733, 76.92055377706107), (12.507690719866341, 76.92048149803945), (12.505189848181034, 76.92461913258163))", "bus_trips_per_hour": 20, "buses_present": 3, "crowd_color": "#eab308", "crowd_count": 145, "crowd_level": "Moderate", "crowd_transport_ratio": 24.17, "h3_index": "886014049bfffff", "latitude": 12.510161794191838, "longitude": 76.92469148138868, "other_transit_count": 3, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.8870983521276, 12.507807543278165], [76.88717006348453, 12.512778392391944], [76.88303383626639, 12.515277936858633], [76.8788261704657, 12.512806707692244], [76.8787546009642, 12.507836099606674], [76.882890555414, 12.505336479657796], [76.8870983521276, 12.507807543278165]]], "type": "Polygon"}, "properties": {"area_km2": 0.7509876355857669, "boundary": "((12.507807543278165, 76.8870983521276), (12.512778392391944, 76.88717006348453), (12.515277936858633, 76.88303383626639), (12.512806707692244, 76.8788261704657), (12.507836099606674, 76.8787546009642), (12.505336479657796, 76.882890555414))", "bus_trips_per_hour": 4, "buses_present": 7, "crowd_color": "#f97316", "crowd_count": 205, "crowd_level": "High", "crowd_transport_ratio": 22.78, "h3_index": "8860143157fffff", "latitude": 12.51030722152682, "longitude": 76.88296219465225, "other_transit_count": 2, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 9}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.89587407282157, 12.537604867382422], [76.89594594035897, 12.542575796841495], [76.8918089583489, 12.54507478851479], [76.88760038157596, 12.542602926356645], [76.88752865594707, 12.537632237821168], [76.89166536518862, 12.535133170518714], [76.89587407282157, 12.537604867382422]]], "type": "Polygon"}, "properties": {"area_km2": 0.7510614634304701, "boundary": "((12.537604867382422, 76.89587407282157), (12.542575796841495, 76.89594594035897), (12.54507478851479, 76.8918089583489), (12.542602926356645, 76.88760038157596), (12.537632237821168, 76.88752865594707), (12.535133170518714, 76.89166536518862))", "bus_trips_per_hour": 17, "buses_present": 3, "crowd_color": "#22c55e", "crowd_count": 96, "crowd_level": "Low", "crowd_transport_ratio": 13.71, "h3_index": "886014312bfffff", "latitude": 12.540103993011222, "longitude": 76.89173716057805, "other_transit_count": 4, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 7}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92091520813484, 12.537521194004562], [76.92098750154358, 12.542492845749953], [76.91684951145321, 12.544992589323943], [76.91263950057798, 12.542520756612381], [76.91256734915063, 12.537549345548292], [76.91670506662318, 12.5350495265129], [76.92091520813484, 12.537521194004562]]], "type": "Polygon"}, "properties": {"area_km2": 0.7513918886765096, "boundary": "((12.537521194004562, 76.92091520813484), (12.542492845749953, 76.92098750154358), (12.544992589323943, 76.91684951145321), (12.542520756612381, 76.91263950057798), (12.537549345548292, 76.91256734915063), (12.5350495265129, 76.91670506662318))", "bus_trips_per_hour": 18, "buses_present": 6, "crowd_color": "#eab308", "crowd_count": 131, "crowd_level": "Moderate", "crowd_transport_ratio": 14.56, "h3_index": "8860143165fffff", "latitude": 12.54002107141893, "longitude": 76.91677728784029, "other_transit_count": 3, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 9}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.88346373585202, 12.545101667389865], [76.88353539410083, 12.550072194871932], [76.87939881193623, 12.55257060949824], [76.87519084438516, 12.550098572404671], [76.87511932801559, 12.545128285961164], [76.87925563732387, 12.54262979557118], [76.88346373585202, 12.545101667389865]]], "type": "Polygon"}, "properties": {"area_km2": 0.7508869853735783, "boundary": "((12.545101667389865, 76.88346373585202), (12.550072194871932, 76.88353539410083), (12.55257060949824, 76.87939881193623), (12.550098572404671, 76.87519084438516), (12.545128285961164, 76.87511932801559), (12.54262979557118, 76.87925563732387))", "bus_trips_per_hour": 4, "buses_present": 3, "crowd_color": "#eab308", "crowd_count": 162, "crowd_level": "Moderate", "crowd_transport_ratio": 23.14, "h3_index": "8860143135fffff", "latitude": 12.547600216082138, "longitude": 76.87932722344284, "other_transit_count": 4, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 7}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.93354728251511, 12.544936486982984], [76.93361979254966, 12.549908459001173], [76.92948119413742, 12.55240837777395], [76.92527035825147, 12.549936399955156], [76.9251979902419, 12.544964668490973], [76.92933631609934, 12.54246467429003], [76.93354728251511, 12.544936486982984]]], "type": "Polygon"}, "properties": {"area_km2": 0.7515478222057369, "boundary": "((12.544936486982984, 76.93354728251511), (12.549908459001173, 76.93361979254966), (12.55240837777395, 76.92948119413742), (12.549936399955156, 76.92527035825147), (12.544964668490973, 76.9251979902419), (12.54246467429003, 76.92933631609934))", "bus_trips_per_hour": 1, "buses_present": 1, "crowd_color": "#eab308", "crowd_count": 181, "crowd_level": "Moderate", "crowd_transport_ratio": 181.0, "h3_index": "88601404b7fffff", "latitude": 12.547436539591516, "longitude": 76.92940875391679, "other_transit_count": 0, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#eff6ff", "transport_count": 1}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.9286120700741, 12.49274454615747], [76.9286844838662, 12.497716678541805], [76.92454678617432, 12.500217875687971], [76.92033694718842, 12.497747015549441], [76.92026467535875, 12.492775123801268], [76.92440210055857, 12.490273851553946], [76.9286120700741, 12.49274454615747]]], "type": "Polygon"}, "properties": {"area_km2": 0.7515563635243684, "boundary": "((12.49274454615747, 76.9286120700741), (12.497716678541805, 76.9286844838662), (12.500217875687971, 76.92454678617432), (12.497747015549441, 76.92033694718842), (12.492775123801268, 76.92026467535875), (12.490273851553946, 76.92440210055857))", "bus_trips_per_hour": 13, "buses_present": 2, "crowd_color": "#22c55e", "crowd_count": 80, "crowd_level": "Low", "crowd_transport_ratio": 13.33, "h3_index": "8860143321fffff", "latitude": 12.495245876787386, "longitude": 76.92447444216667, "other_transit_count": 4, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.89993918334821, 12.530134459202934], [76.90001111826982, 12.535105549499029], [76.89587407282157, 12.537604867382422], [76.89166536518862, 12.535133170518714], [76.8915935721805, 12.530162321111872], [76.89573034489787, 12.527662927677955], [76.89993918334821, 12.530134459202934]]], "type": "Polygon"}, "properties": {"area_km2": 0.7511257001840526, "boundary": "((12.530134459202934, 76.89993918334821), (12.535105549499029, 76.90001111826982), (12.537604867382422, 76.89587407282157), (12.535133170518714, 76.89166536518862), (12.530162321111872, 76.8915935721805), (12.527662927677955, 76.89573034489787))", "bus_trips_per_hour": 12, "buses_present": 6, "crowd_color": "#22c55e", "crowd_count": 71, "crowd_level": "Low", "crowd_transport_ratio": 7.1, "h3_index": "8860143105fffff", "latitude": 12.532633910969704, "longitude": 76.8958022076679, "other_transit_count": 4, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 10}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.88688323232581, 12.492894837224481], [76.88695493654835, 12.497865765619787], [76.88281891855155, 12.500365711326253], [76.87861146908143, 12.497894804016566], [76.87853990669993, 12.492924116661294], [76.88267565195355, 12.490424095574173], [76.88688323232581, 12.492894837224481]]], "type": "Polygon"}, "properties": {"area_km2": 0.75100558846647, "boundary": "((12.492894837224481, 76.88688323232581), (12.497865765619787, 76.88695493654835), (12.500365711326253, 76.88281891855155), (12.497894804016566, 76.87861146908143), (12.492924116661294, 76.87853990669993), (12.490424095574173, 76.88267565195355))", "bus_trips_per_hour": 8, "buses_present": 8, "crowd_color": "#f97316", "crowd_count": 203, "crowd_level": "High", "crowd_transport_ratio": 16.92, "h3_index": "886014315bfffff", "latitude": 12.495394916606836, "longitude": 76.88274728406476, "other_transit_count": 4, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 12}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.90378829730179, 12.507749651339722], [76.90386029244249, 12.512720982267831], [76.89972339289874, 12.515221027551101], [76.8955147708884, 12.512749817275152], [76.8954429176517, 12.50777872721383], [76.89957954452741, 12.505278606560154], [76.90378829730179, 12.507749651339722]]], "type": "Polygon"}, "properties": {"area_km2": 0.7512080089449259, "boundary": "((12.507749651339722, 76.90378829730179), (12.512720982267831, 76.90386029244249), (12.515221027551101, 76.89972339289874), (12.512749817275152, 76.8955147708884), (12.50777872721383, 76.8954429176517), (12.505278606560154, 76.89957954452741))", "bus_trips_per_hour": 3, "buses_present": 0, "crowd_color": "#dc2626", "crowd_count": 423, "crowd_level": "Critical", "crowd_transport_ratio": 84.6, "h3_index": "8860143143fffff", "latitude": 12.510249830328172, "longitude": 76.89965146752034, "other_transit_count": 5, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 5}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.86634753769204, 12.515333806886913], [76.86641889800562, 12.52030401340114], [76.86228340734091, 12.522802730945628], [76.8580768292747, 12.520331317646967], [76.8580056107629, 12.51536135235654], [76.86214082852159, 12.51286255913949], [76.86634753769204, 12.515333806886913]]], "type": "Polygon"}, "properties": {"area_km2": 0.7507030061273388, "boundary": "((12.515333806886913, 76.86634753769204), (12.52030401340114, 76.86641889800562), (12.522802730945628, 76.86228340734091), (12.520331317646967, 76.8580768292747), (12.51536135235654, 76.8580056107629), (12.51286255913949, 76.86214082852159))", "bus_trips_per_hour": 20, "buses_present": 4, "crowd_color": "#f97316", "crowd_count": 216, "crowd_level": "High", "crowd_transport_ratio": 36.0, "h3_index": "8860143113fffff", "latitude": 12.517832658362142, "longitude": 76.8622121167492, "other_transit_count": 2, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.89116286413226, 12.500336663649872], [76.89123464285511, 12.50530767297519], [76.8870983521276, 12.507807543278165], [76.882890555414, 12.505336479657796], [76.88281891855155, 12.500365711326253], [76.88695493654835, 12.497865765619787], [76.89116286413226, 12.500336663649872]]], "type": "Polygon"}, "properties": {"area_km2": 0.7510517344749283, "boundary": "((12.500336663649872, 76.89116286413226), (12.50530767297519, 76.89123464285511), (12.507807543278165, 76.8870983521276), (12.505336479657796, 76.882890555414), (12.500365711326253, 76.88281891855155), (12.497865765619787, 76.88695493654835))", "bus_trips_per_hour": 13, "buses_present": 4, "crowd_color": "#22c55e", "crowd_count": 83, "crowd_level": "Low", "crowd_transport_ratio": 16.6, "h3_index": "8860143151fffff", "latitude": 12.50283666766257, "longitude": 76.8870266431489, "other_transit_count": 1, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 5}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.88303383626639, 12.515277936858633], [76.88310548025657, 12.520248625578697], [76.87896931658956, 12.522747844071233], [76.87476178174437, 12.5202764494031], [76.87469027960466, 12.515306001745648], [76.8788261704657, 12.512806707692244], [76.88303383626639, 12.515277936858633]]], "type": "Polygon"}, "properties": {"area_km2": 0.7509234948933536, "boundary": "((12.515277936858633, 76.88303383626639), (12.520248625578697, 76.88310548025657), (12.522747844071233, 76.87896931658956), (12.5202764494031, 76.87476178174437), (12.515306001745648, 76.87469027960466), (12.512806707692244, 76.8788261704657))", "bus_trips_per_hour": 8, "buses_present": 0, "crowd_color": "#f97316", "crowd_count": 229, "crowd_level": "High", "crowd_transport_ratio": 57.25, "h3_index": "886014311dfffff", "latitude": 12.517777289205311, "longitude": 76.87889774234078, "other_transit_count": 4, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 4}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.90015499527144, 12.54504764926162], [76.90022693735168, 12.550018658578797], [76.89608968258557, 12.552517574600172], [76.89188075850129, 12.55004555695476], [76.8918089583489, 12.54507478851479], [76.89594594035897, 12.542575796841495], [76.90015499527144, 12.54504764926162]]], "type": "Polygon"}, "properties": {"area_km2": 0.7511073604446283, "boundary": "((12.54504764926162, 76.90015499527144), (12.550018658578797, 76.90022693735168), (12.552517574600172, 76.89608968258557), (12.55004555695476, 76.89188075850129), (12.54507478851479, 76.8918089583489), (12.542575796841495, 76.89594594035897))", "bus_trips_per_hour": 16, "buses_present": 2, "crowd_color": "#dc2626", "crowd_count": 322, "crowd_level": "Critical", "crowd_transport_ratio": 161.0, "h3_index": "8860143121fffff", "latitude": 12.547546699272289, "longitude": 76.89601781028027, "other_transit_count": 0, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#eff6ff", "transport_count": 2}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.91684951145321, 12.544992589323943], [76.91692173746208, 12.549964080153272], [76.91278381061319, 12.552463497556907], [76.908573930417, 12.549991499669726], [76.90850184638461, 12.545020249556082], [76.91263950057798, 12.542520756612381], [76.91684951145321, 12.544992589323943]]], "type": "Polygon"}, "properties": {"area_km2": 0.7513276394671611, "boundary": "((12.544992589323943, 76.91684951145321), (12.549964080153272, 76.91692173746208), (12.552463497556907, 76.91278381061319), (12.549991499669726, 76.908573930417), (12.545020249556082, 76.90850184638461), (12.542520756612381, 76.91263950057798))", "bus_trips_per_hour": 20, "buses_present": 4, "crowd_color": "#dc2626", "crowd_count": 341, "crowd_level": "Critical", "crowd_transport_ratio": 42.62, "h3_index": "8860143a5bfffff", "latitude": 12.547492140640138, "longitude": 76.91271165439878, "other_transit_count": 4, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 8}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.9328948004388, 12.50018752901417], [76.93296728882788, 12.50515974209706], [76.92882931865653, 12.50766086411929], [76.92461913258163, 12.505189848181034], [76.92454678617432, 12.500217875687971], [76.9286844838662, 12.497716678541805], [76.9328948004388, 12.50018752901417]]], "type": "Polygon"}, "properties": {"area_km2": 0.7516024384541515, "boundary": "((12.50018752901417, 76.9328948004388), (12.50515974209706, 76.93296728882788), (12.50766086411929, 76.92882931865653), (12.505189848181034, 76.92461913258163), (12.500217875687971, 76.92454678617432), (12.497716678541805, 76.9286844838662))", "bus_trips_per_hour": 4, "buses_present": 3, "crowd_color": "#f97316", "crowd_count": 228, "crowd_level": "High", "crowd_transport_ratio": 45.6, "h3_index": "8860143325fffff", "latitude": 12.502688784553978, "longitude": 76.9287569000603, "other_transit_count": 2, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 5}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92498090061709, 12.530049311918866], [76.92505326142485, 12.535021124398147], [76.92091520813484, 12.537521194004562], [76.91670506662318, 12.5350495265129], [76.91663284780175, 12.530077954680523], [76.92077062851172, 12.527577809691367], [76.92498090061709, 12.530049311918866]]], "type": "Polygon"}, "properties": {"area_km2": 0.7514560960677539, "boundary": "((12.530049311918866, 76.92498090061709), (12.535021124398147, 76.92505326142485), (12.537521194004562, 76.92091520813484), (12.5350495265129, 76.91670506662318), (12.530077954680523, 76.91663284780175), (12.527577809691367, 76.92077062851172))", "bus_trips_per_hour": 17, "buses_present": 2, "crowd_color": "#dc2626", "crowd_count": 316, "crowd_level": "Critical", "crowd_transport_ratio": 52.67, "h3_index": "886014316dfffff", "latitude": 12.532549515293459, "longitude": 76.92084291712426, "other_transit_count": 4, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.88752865594707, 12.537632237821168], [76.88760038157596, 12.542602926356645], [76.88346373585202, 12.545101667389865], [76.87925563732387, 12.54262979557118], [76.87918405357917, 12.537659348040002], [76.88332042648446, 12.535160531321713], [76.88752865594707, 12.537632237821168]]], "type": "Polygon"}, "properties": {"area_km2": 0.7509512736428625, "boundary": "((12.537632237821168, 76.88752865594707), (12.542602926356645, 76.88760038157596), (12.545101667389865, 76.88346373585202), (12.54262979557118, 76.87925563732387), (12.537659348040002, 76.87918405357917), (12.535160531321713, 76.88332042648446))", "bus_trips_per_hour": 15, "buses_present": 5, "crowd_color": "#22c55e", "crowd_count": 38, "crowd_level": "Low", "crowd_transport_ratio": 7.6, "h3_index": "886014313dfffff", "latitude": 12.540131112848265, "longitude": 76.88339207997991, "other_transit_count": 0, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 5}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92048149803945, 12.507690719866341], [76.92055377706107, 12.512662532285733], [76.91641620571043, 12.515163078372037], [76.91220662791177, 12.512691887296015], [76.91213449084275, 12.507720315581865], [76.91627178962584, 12.505219694236969], [76.92048149803945, 12.507690719866341]]], "type": "Polygon"}, "properties": {"area_km2": 0.7514282861862561, "boundary": "((12.507690719866341, 76.92048149803945), (12.512662532285733, 76.92055377706107), (12.515163078372037, 76.91641620571043), (12.512691887296015, 76.91220662791177), (12.507720315581865, 76.91213449084275), (12.505219694236969, 76.91627178962584))", "bus_trips_per_hour": 9, "buses_present": 5, "crowd_color": "#22c55e", "crowd_count": 80, "crowd_level": "Low", "crowd_transport_ratio": 13.33, "h3_index": "886014314dfffff", "latitude": 12.510191399580988, "longitude": 76.91634399647059, "other_transit_count": 1, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.9040042898879, 12.52266356429627], [76.90407629219284, 12.527634815247263], [76.89993918334821, 12.530134459202934], [76.89573034489787, 12.527662927677955], [76.89565848451136, 12.522691917581867], [76.89979532066279, 12.520192198154326], [76.9040042898879, 12.52266356429627]]], "type": "Polygon"}, "properties": {"area_km2": 0.7511898951398842, "boundary": "((12.52266356429627, 76.9040042898879), (12.527634815247263, 76.90407629219284), (12.530134459202934, 76.89993918334821), (12.527662927677955, 76.89573034489787), (12.522691917581867, 76.89565848451136), (12.520192198154326, 76.89979532066279))", "bus_trips_per_hour": 18, "buses_present": 3, "crowd_color": "#22c55e", "crowd_count": 73, "crowd_level": "Low", "crowd_transport_ratio": 24.33, "h3_index": "886014310dfffff", "latitude": 12.525163342063136, "longitude": 76.89986725081258, "other_transit_count": 0, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 3}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.93311227281983, 12.515104088729593], [76.93318476842298, 12.520076222129836], [76.92904658885908, 12.522576943387099], [76.92483618620263, 12.520105606467979], [76.92476383259564, 12.515133713645724], [76.92890173965499, 12.512632917163057], [76.93311227281983, 12.515104088729593]]], "type": "Polygon"}, "properties": {"area_km2": 0.7515843852930624, "boundary": "((12.515104088729593, 76.93311227281983), (12.520076222129836, 76.93318476842298), (12.522576943387099, 76.92904658885908), (12.520105606467979, 76.92483618620263), (12.515133713645724, 76.92476383259564), (12.512632917163057, 76.92890173965499))", "bus_trips_per_hour": 2, "buses_present": 7, "crowd_color": "#22c55e", "crowd_count": 62, "crowd_level": "Low", "crowd_transport_ratio": 5.64, "h3_index": "8860140491fffff", "latitude": 12.517604943610559, "longitude": 76.9289741630558, "other_transit_count": 4, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 11}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.9078531976795, 12.500277789267946], [76.90792526019601, 12.505249280338715], [76.90378829730179, 12.507749651339722], [76.89957954452741, 12.505278606560154], [76.89950762391987, 12.500307356321716], [76.90364431418375, 12.497806910028997], [76.9078531976795, 12.500277789267946]]], "type": "Polygon"}, "properties": {"area_km2": 0.7512720882243561, "boundary": "((12.500277789267946, 76.9078531976795), (12.505249280338715, 76.90792526019601), (12.507749651339722, 76.90378829730179), (12.505278606560154, 76.89957954452741), (12.500307356321716, 76.89950762391987), (12.497806910028997, 76.90364431418375))", "bus_trips_per_hour": 4, "buses_present": 2, "crowd_color": "#dc2626", "crowd_count": 345, "crowd_level": "Critical", "crowd_transport_ratio": 49.29, "h3_index": "886014314bfffff", "latitude": 12.502778293901875, "longitude": 76.9037163045489, "other_transit_count": 5, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 7}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.9251979902419, 12.544964668490973], [76.92527035825147, 12.549936399955156], [76.92113209555596, 12.552436068045031], [76.91692173746208, 12.549964080153272], [76.91684951145321, 12.544992589323943], [76.92098750154358, 12.542492845749953], [76.9251979902419, 12.544964668490973]]], "type": "Polygon"}, "properties": {"area_km2": 0.7514377428834956, "boundary": "((12.544964668490973, 76.9251979902419), (12.549936399955156, 76.92527035825147), (12.552436068045031, 76.92113209555596), (12.549964080153272, 76.91692173746208), (12.544992589323943, 76.91684951145321), (12.542492845749953, 76.92098750154358))", "bus_trips_per_hour": 5, "buses_present": 8, "crowd_color": "#eab308", "crowd_count": 189, "crowd_level": "Moderate", "crowd_transport_ratio": 18.9, "h3_index": "8860143a59fffff", "latitude": 12.547464470455006, "longitude": 76.92105979735055, "other_transit_count": 2, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 10}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87041166439619, 12.507864396273368], [76.87048309206658, 12.512834763250066], [76.86634753769204, 12.515333806886913], [76.86214082852159, 12.51286255913949], [76.86206954265798, 12.507892433352245], [76.86620482416407, 12.505393314121491], [76.87041166439619, 12.507864396273368]]], "type": "Polygon"}, "properties": {"area_km2": 0.7507671663381679, "boundary": "((12.507864396273368, 76.87041166439619), (12.512834763250066, 76.87048309206658), (12.515333806886913, 76.86634753769204), (12.51286255913949, 76.86214082852159), (12.507892433352245, 76.86206954265798), (12.505393314121491, 76.86620482416407))", "bus_trips_per_hour": 6, "buses_present": 6, "crowd_color": "#f97316", "crowd_count": 219, "crowd_level": "High", "crowd_transport_ratio": 21.9, "h3_index": "886014311bfffff", "latitude": 12.510363573768837, "longitude": 76.86627617974489, "other_transit_count": 4, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 10}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.89522737223948, 12.492865298293902], [76.89529921832738, 12.497836467648547], [76.89116286413226, 12.500336663649872], [76.88695493654835, 12.497865765619787], [76.88688323232581, 12.492894837224481], [76.89101931382785, 12.490394565898377], [76.89522737223948, 12.492865298293902]]], "type": "Polygon"}, "properties": {"area_km2": 0.7511157915366341, "boundary": "((12.492865298293902, 76.89522737223948), (12.497836467648547, 76.89529921832738), (12.500336663649872, 76.89116286413226), (12.497865765619787, 76.88695493654835), (12.492894837224481, 76.88688323232581), (12.490394565898377, 76.89101931382785))", "bus_trips_per_hour": 9, "buses_present": 3, "crowd_color": "#dc2626", "crowd_count": 316, "crowd_level": "Critical", "crowd_transport_ratio": 52.67, "h3_index": "8860143159fffff", "latitude": 12.4953656279327, "longitude": 76.89109108778989, "other_transit_count": 3, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.90422030396776, 12.537577236649529], [76.90429231343802, 12.542548406951495], [76.90015499527144, 12.54504764926162], [76.89594594035897, 12.542575796841495], [76.89587407282157, 12.537604867382422], [76.90001111826982, 12.535105549499029], [76.90422030396776, 12.537577236649529]]], "type": "Polygon"}, "properties": {"area_km2": 0.7511716292169502, "boundary": "((12.537577236649529, 76.90422030396776), (12.542548406951495, 76.90429231343802), (12.54504764926162, 76.90015499527144), (12.542575796841495, 76.89594594035897), (12.537604867382422, 76.89587407282157), (12.535105549499029, 76.90001111826982))", "bus_trips_per_hour": 14, "buses_present": 5, "crowd_color": "#dc2626", "crowd_count": 313, "crowd_level": "Critical", "crowd_transport_ratio": 34.78, "h3_index": "8860143129fffff", "latitude": 12.540076612876806, "longitude": 76.90008305557753, "other_transit_count": 4, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 9}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.91256734915063, 12.537549345548292], [76.91263950057798, 12.542520756612381], [76.90850184638461, 12.545020249556082], [76.90429231343802, 12.542548406951495], [76.90422030396776, 12.537577236649529], [76.90835768549306, 12.535077668188483], [76.91256734915063, 12.537549345548292]]], "type": "Polygon"}, "properties": {"area_km2": 0.7512817709758985, "boundary": "((12.537549345548292, 76.91256734915063), (12.542520756612381, 76.91263950057798), (12.545020249556082, 76.90850184638461), (12.542548406951495, 76.90429231343802), (12.537577236649529, 76.90422030396776), (12.535077668188483, 76.90835768549306))", "bus_trips_per_hour": 7, "buses_present": 1, "crowd_color": "#f97316", "crowd_count": 214, "crowd_level": "High", "crowd_transport_ratio": 107.0, "h3_index": "8860143167fffff", "latitude": 12.540048972370785, "longitude": 76.90842976474333, "other_transit_count": 1, "pressure_color": "#dc2626", "resolution": 8, "transport_color": "#eff6ff", "transport_count": 2}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87511932801559, 12.545128285961164], [76.87519084438516, 12.550098572404671], [76.87105459871563, 12.552596736328715], [76.86684710958895, 12.550124689627317], [76.86677573507426, 12.54515464430302], [76.87091170783741, 12.542656404559409], [76.87511932801559, 12.545128285961164]]], "type": "Polygon"}, "properties": {"area_km2": 0.7507767618883462, "boundary": "((12.545128285961164, 76.87511932801559), (12.550098572404671, 76.87519084438516), (12.552596736328715, 76.87105459871563), (12.550124689627317, 76.86684710958895), (12.54515464430302, 76.86677573507426), (12.542656404559409, 76.87091170783741))", "bus_trips_per_hour": 0, "buses_present": 5, "crowd_color": "#22c55e", "crowd_count": 53, "crowd_level": "Low", "crowd_transport_ratio": 5.89, "h3_index": "8860143137fffff", "latitude": 12.54762658398947, "longitude": 76.87098315209171, "other_transit_count": 4, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 9}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87447578741244, 12.500394499424832], [76.87454728243881, 12.5053650266819], [76.87041166439619, 12.507864396273368], [76.86620482416407, 12.505393314121491], [76.86613347094945, 12.500423028019519], [76.87026881616126, 12.49792358291282], [76.87447578741244, 12.500394499424832]]], "type": "Polygon"}, "properties": {"area_km2": 0.7508312847754502, "boundary": "((12.500394499424832, 76.87447578741244), (12.5053650266819, 76.87454728243881), (12.507864396273368, 76.87041166439619), (12.505393314121491, 76.86620482416407), (12.500423028019519, 76.86613347094945), (12.49792358291282, 76.87026881616126))", "bus_trips_per_hour": 18, "buses_present": 3, "crowd_color": "#f97316", "crowd_count": 228, "crowd_level": "High", "crowd_transport_ratio": 57.0, "h3_index": "8860143025fffff", "latitude": 12.502894002802748, "longitude": 76.87034023909445, "other_transit_count": 1, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 4}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.8915935721805, 12.530162321111872], [76.89166536518862, 12.535133170518714], [76.88752865594707, 12.537632237821168], [76.88332042648446, 12.535160531321713], [76.88324877536549, 12.530189922884846], [76.887385211826, 12.527690779975961], [76.8915935721805, 12.530162321111872]]], "type": "Polygon"}, "properties": {"area_km2": 0.7510155201540026, "boundary": "((12.530162321111872, 76.8915935721805), (12.535133170518714, 76.89166536518862), (12.537632237821168, 76.88752865594707), (12.535160531321713, 76.88332042648446), (12.530189922884846, 76.88324877536549), (12.527690779975961, 76.887385211826))", "bus_trips_per_hour": 20, "buses_present": 1, "crowd_color": "#22c55e", "crowd_count": 44, "crowd_level": "Low", "crowd_transport_ratio": 44.0, "h3_index": "8860143107fffff", "latitude": 12.532661522336069, "longitude": 76.88745693269712, "other_transit_count": 0, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#eff6ff", "transport_count": 1}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.91641620571043, 12.515163078372037], [76.9164884173455, 12.520134730535428], [76.91235090922821, 12.52263495088462], [76.90814146208712, 12.520163594406192], [76.90806939239971, 12.515192182982524], [76.91220662791177, 12.512691887296015], [76.91641620571043, 12.515163078372037]]], "type": "Polygon"}, "properties": {"area_km2": 0.7513641847006535, "boundary": "((12.515163078372037, 76.91641620571043), (12.520134730535428, 76.9164884173455), (12.52263495088462, 76.91235090922821), (12.520163594406192, 76.90814146208712), (12.515192182982524, 76.90806939239971), (12.512691887296015, 76.91220662791177))", "bus_trips_per_hour": 1, "buses_present": 1, "crowd_color": "#eab308", "crowd_count": 136, "crowd_level": "Moderate", "crowd_transport_ratio": 45.33, "h3_index": "8860143145fffff", "latitude": 12.517663432421834, "longitude": 76.91227876737355, "other_transit_count": 2, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 3}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87896931658956, 12.522747844071233], [76.87904089321212, 12.527718372215398], [76.87490479313797, 12.530217264596006], [76.8706973892909, 12.527745704470462], [76.87062595451381, 12.522775417423217], [76.87476178174437, 12.5202764494031], [76.87896931658956, 12.522747844071233]]], "type": "Polygon"}, "properties": {"area_km2": 0.7508593124147416, "boundary": "((12.522747844071233, 76.87896931658956), (12.527718372215398, 76.87904089321212), (12.530217264596006, 76.87490479313797), (12.527745704470462, 76.8706973892909), (12.522775417423217, 76.87062595451381), (12.5202764494031, 76.87476178174437))", "bus_trips_per_hour": 7, "buses_present": 8, "crowd_color": "#22c55e", "crowd_count": 66, "crowd_level": "Low", "crowd_transport_ratio": 6.6, "h3_index": "8860143115fffff", "latitude": 12.525246870378087, "longitude": 76.87483328625545, "other_transit_count": 2, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 10}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.91191809399102, 12.492805441656092], [76.91199022388248, 12.497777092687224], [76.9078531976795, 12.500277789267946], [76.90364431418375, 12.497806910028997], [76.90357232620622, 12.492835499795712], [76.90770907981651, 12.490334728001995], [76.91191809399102, 12.492805441656092]]], "type": "Polygon"}, "properties": {"area_km2": 0.7513361256482757, "boundary": "((12.492805441656092, 76.91191809399102), (12.497777092687224, 76.91199022388248), (12.500277789267946, 76.9078531976795), (12.497806910028997, 76.90364431418375), (12.492835499795712, 76.90357232620622), (12.490334728001995, 76.90770907981651))", "bus_trips_per_hour": 6, "buses_present": 7, "crowd_color": "#f97316", "crowd_count": 276, "crowd_level": "High", "crowd_transport_ratio": 25.09, "h3_index": "8860143335fffff", "latitude": 12.495306271797489, "longitude": 76.90778113755304, "other_transit_count": 4, "pressure_color": "#eab308", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 11}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.89565848451136, 12.522691917581867], [76.89573034489787, 12.527662927677955], [76.8915935721805, 12.530162321111872], [76.887385211826, 12.527690779975961], [76.88731349333362, 12.522720010815478], [76.89144999330763, 12.520220541853785], [76.89565848451136, 12.522691917581867]]], "type": "Polygon"}, "properties": {"area_km2": 0.7510797248893958, "boundary": "((12.522691917581867, 76.89565848451136), (12.527662927677955, 76.89573034489787), (12.530162321111872, 76.8915935721805), (12.527690779975961, 76.887385211826), (12.522720010815478, 76.88731349333362), (12.520220541853785, 76.89144999330763))", "bus_trips_per_hour": 7, "buses_present": 7, "crowd_color": "#eab308", "crowd_count": 109, "crowd_level": "Moderate", "crowd_transport_ratio": 10.9, "h3_index": "8860143101fffff", "latitude": 12.525191444865351, "longitude": 76.89152178155352, "other_transit_count": 3, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 10}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92904658885908, 12.522576943387099], [76.92911901706495, 12.527548916418016], [76.92498090061709, 12.530049311918866], [76.92077062851172, 12.527577809691367], [76.92069834229707, 12.522606077272908], [76.92483618620263, 12.520105606467979], [76.92904658885908, 12.522576943387099]]], "type": "Polygon"}, "properties": {"area_km2": 0.7515202616122891, "boundary": "((12.522576943387099, 76.92904658885908), (12.527548916418016, 76.92911901706495), (12.530049311918866, 76.92498090061709), (12.527577809691367, 76.92077062851172), (12.522606077272908, 76.92069834229707), (12.520105606467979, 76.92483618620263))", "bus_trips_per_hour": 6, "buses_present": 6, "crowd_color": "#dc2626", "crowd_count": 325, "crowd_level": "Critical", "crowd_transport_ratio": 54.17, "h3_index": "8860140497fffff", "latitude": 12.52507747258391, "longitude": 76.92490854220974, "other_transit_count": 0, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.88281891855155, 12.500365711326253], [76.882890555414, 12.505336479657796], [76.8787546009642, 12.507836099606674], [76.87454728243881, 12.5053650266819], [76.87447578741244, 12.500394499424832], [76.87861146908143, 12.497894804016566], [76.88281891855155, 12.500365711326253]]], "type": "Polygon"}, "properties": {"area_km2": 0.7509415216059496, "boundary": "((12.500365711326253, 76.88281891855155), (12.505336479657796, 76.882890555414), (12.507836099606674, 76.8787546009642), (12.5053650266819, 76.87454728243881), (12.500394499424832, 76.87447578741244), (12.497894804016566, 76.87861146908143))", "bus_trips_per_hour": 11, "buses_present": 6, "crowd_color": "#22c55e", "crowd_count": 73, "crowd_level": "Low", "crowd_transport_ratio": 8.11, "h3_index": "8860143153fffff", "latitude": 12.502865465023259, "longitude": 76.87868303383615, "other_transit_count": 3, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 9}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92926388068499, 12.537492781944167], [76.92933631609934, 12.54246467429003], [76.9251979902419, 12.544964668490973], [76.92098750154358, 12.542492845749953], [76.92091520813484, 12.537521194004562], [76.92505326142485, 12.535021124398147], [76.92926388068499, 12.537492781944167]]], "type": "Polygon"}, "properties": {"area_km2": 0.7515019822951297, "boundary": "((12.537492781944167, 76.92926388068499), (12.54246467429003, 76.92933631609934), (12.544964668490973, 76.9251979902419), (12.542492845749953, 76.92098750154358), (12.537521194004562, 76.92091520813484), (12.535021124398147, 76.92505326142485))", "bus_trips_per_hour": 1, "buses_present": 7, "crowd_color": "#eab308", "crowd_count": 171, "crowd_level": "Moderate", "crowd_transport_ratio": 14.25, "h3_index": "88601404b3fffff", "latitude": 12.539992909947069, "longitude": 76.92512562463307, "other_transit_count": 5, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#1d4ed8", "transport_count": 12}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.8918089583489, 12.54507478851479], [76.89188075850129, 12.55004555695476], [76.88774383997111, 12.552544222280188], [76.88353539410083, 12.550072194871932], [76.88346373585202, 12.545101667389865], [76.88760038157596, 12.542602926356645], [76.8918089583489, 12.54507478851479]]], "type": "Polygon"}, "properties": {"area_km2": 0.7509971849011406, "boundary": "((12.54507478851479, 76.8918089583489), (12.55004555695476, 76.89188075850129), (12.552544222280188, 76.88774383997111), (12.550072194871932, 76.88353539410083), (12.545101667389865, 76.88346373585202), (12.542602926356645, 76.88760038157596))", "bus_trips_per_hour": 1, "buses_present": 1, "crowd_color": "#f97316", "crowd_count": 277, "crowd_level": "High", "crowd_transport_ratio": 69.25, "h3_index": "8860143123fffff", "latitude": 12.547573587867845, "longitude": 76.88767210958395, "other_transit_count": 3, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#93c5fd", "transport_count": 4}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.87918405357917, 12.537659348040002], [76.87925563732387, 12.54262979557118], [76.87511932801559, 12.545128285961164], [76.87091170783741, 12.542656404559409], [76.87084026595258, 12.53768619811316], [76.8749763023921, 12.535187631982238], [76.87918405357917, 12.537659348040002]]], "type": "Polygon"}, "properties": {"area_km2": 0.7508410598838327, "boundary": "((12.537659348040002, 76.87918405357917), (12.54262979557118, 76.87925563732387), (12.545128285961164, 76.87511932801559), (12.542656404559409, 76.87091170783741), (12.53768619811316, 76.87084026595258), (12.535187631982238, 76.8749763023921))", "bus_trips_per_hour": 3, "buses_present": 5, "crowd_color": "#dc2626", "crowd_count": 302, "crowd_level": "Critical", "crowd_transport_ratio": 50.33, "h3_index": "8860143131fffff", "latitude": 12.540157972462158, "longitude": 76.87504781401793, "other_transit_count": 1, "pressure_color": "#f97316", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.91663284780175, 12.530077954680523], [76.91670506662318, 12.5350495265129], [76.91256734915063, 12.537549345548292], [76.90835768549306, 12.535077668188483], [76.90828560863368, 12.53010633708385], [76.91242305347586, 12.527606442609766], [76.91663284780175, 12.530077954680523]]], "type": "Polygon"}, "properties": {"area_km2": 0.7513459881681578, "boundary": "((12.530077954680523, 76.91663284780175), (12.5350495265129, 76.91670506662318), (12.537549345548292, 76.91256734915063), (12.535077668188483, 76.90835768549306), (12.53010633708385, 76.90828560863368), (12.527606442609766, 76.91242305347586))", "bus_trips_per_hour": 17, "buses_present": 3, "crowd_color": "#eab308", "crowd_count": 116, "crowd_level": "Moderate", "crowd_transport_ratio": 19.33, "h3_index": "8860143161fffff", "latitude": 12.532577907522526, "longitude": 76.91249520011662, "other_transit_count": 3, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[76.92454678617432, 12.500217875687971], [76.92461913258163, 12.505189848181034], [76.92048149803945, 12.507690719866341], [76.91627178962584, 12.505219694236969], [76.91619958517606, 12.500247962414628], [76.92033694718842, 12.497747015549441], [76.92454678617432, 12.500217875687971]]], "type": "Polygon"}, "properties": {"area_km2": 0.751492345803146, "boundary": "((12.500217875687971, 76.92454678617432), (12.505189848181034, 76.92461913258163), (12.507690719866341, 76.92048149803945), (12.505219694236969, 76.91627178962584), (12.500247962414628, 76.91619958517606), (12.497747015549441, 76.92033694718842))", "bus_trips_per_hour": 5, "buses_present": 6, "crowd_color": "#22c55e", "crowd_count": 83, "crowd_level": "Low", "crowd_transport_ratio": 10.38, "h3_index": "8860143327fffff", "latitude": 12.502718880929347, "longitude": 76.92040922141527, "other_transit_count": 2, "pressure_color": "#22c55e", "resolution": 8, "transport_color": "#3b82f6", "transport_count": 8}, "type": "Feature"}], "name": "Mandya H3 Mobility Grid", "type": "FeatureCollection"});
+
+        
+    
+    geo_json_743a8369bd759d2ee5746870f9814e7c.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["h3_index", "crowd_count", "transport_count"];
+    let aliases = ["H3 Cell:", "Crowd:", "Transport units:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    geo_json_743a8369bd759d2ee5746870f9814e7c.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["h3_index", "resolution", "crowd_count", "crowd_level", "buses_present", "bus_trips_per_hour", "other_transit_count", "transport_count", "crowd_transport_ratio"];
+    let aliases = ["H3 Index:", "Resolution:", "Crowd Count:", "Crowd Level:", "Buses Present:", "Bus Trips / Hour:", "Other Transit:", "Transport Count:", "Crowd / Transport Ratio:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "className": "foliumpopup",
+});
+                     
+    
+            geo_json_743a8369bd759d2ee5746870f9814e7c.addTo(map_0fee621a807f9966bf29062f661dbf45);
+        
+    
+            var layer_control_40e42907a4a0024921b6fd740f5d3940_layers = {
+                base_layers : {
+                },
+                overlays :  {
+                    "H3 Mobility Cells" : geo_json_743a8369bd759d2ee5746870f9814e7c,
+                },
+            };
+            let layer_control_40e42907a4a0024921b6fd740f5d3940 = L.control.layers(
+                layer_control_40e42907a4a0024921b6fd740f5d3940_layers.base_layers,
+                layer_control_40e42907a4a0024921b6fd740f5d3940_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_0fee621a807f9966bf29062f661dbf45);
+
+        
+</script>
+</html>
